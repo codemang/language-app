@@ -695,8 +695,11 @@ function render() {
   const t = audio.currentTime;
   const i = sentenceAt(t, mode === "es" ? "orig" : "mix_es");
   const s = lesson.sentences[i];
-  $("es-text").textContent = s ? s.es : "…";
-  $("en-text").textContent = s ? s.en : "";
+  if (!wordPickActive()) {  // holds still while a word is being selected to add (words.js)
+    const es = s ? s.es : "…", en = s ? s.en : "";
+    if ($("es-text").textContent !== es) $("es-text").textContent = es;
+    if ($("en-text").textContent !== en) $("en-text").textContent = en;
+  }
 
   seek.max = audio.duration || 0;
   if (!seeking) { seek.value = t; $("cur").textContent = fmt(t); }

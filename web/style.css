@@ -636,3 +636,21 @@ code { font-size: 14px; }
 .wp-done { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 30px 10px; }
 .wp-done h3 { margin: 0; font-size: 20px; }
 .wp-done .sub { margin: 0 0 12px; }
+
+/* Add a word from the player */
+#es-text, #en-text { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+.addw-bar { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); display: flex; justify-content: center; padding: 0 16px; z-index: 20; pointer-events: none; }
+.addw-bar button { pointer-events: auto; display: flex; align-items: center; gap: 8px; max-width: 100%; border: 0; border-radius: 999px;
+  padding: 12px 20px; background: var(--accent); color: var(--accent-text); font-size: 16px; font-weight: 600; box-shadow: 0 4px 18px rgb(0 0 0 / .25); }
+.addw-bar button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.addw-bar svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.addw-bar.added button { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+.addw-bar.added svg { display: none; }
+.addw-body { display: flex; flex-direction: column; gap: 12px; padding: 4px 18px 14px; overflow-y: auto; }
+.addw-hint { margin: 0; font-size: 13px; }
+.addw-hint:empty { display: none; }
+.addw-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.addw-chip { border: 1px solid var(--border); background: var(--bg); border-radius: 999px; padding: 6px 12px; font-size: 15px; }
+.addw-chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.addw .offline-note { margin: 0; }
+.addw h3:focus { outline: none; }

@@ -174,6 +174,7 @@ async function wDelete(w) {
 
 function initWords() {
   initWordsPractice();
+  initAddFromPlayer();
   wEl("word-form").onsubmit = wSave;
   wEl("word-es").oninput = wEl("word-en").oninput = wValidate;
   wEl("word-cancel").onclick = () => { wCancel(); renderWords(); };
@@ -343,4 +344,133 @@ function initWordsPractice() {
     const k = { 1: "again", 2: "hard", 3: "good", 4: "easy" }[e.key];
     if (k && P.shown) { e.preventDefault(); wpGrade(k); }
   });
+}
+
+// ---------- add a word from the player
+// Select a word or phrase in the sentence shown while a video plays: a button at
+// the bottom offers to add it. The add window has the selection filled in, and
+// the other language's sentence as tappable words to build the translation.
+// While text is selected (or the window is open) the sentence stops changing,
+// and the audio pauses while the window is open.
+
+const AW = { pick: null, open: false, resume: false, hideTimer: null };
+
+function wordPickActive() { return AW.open || !!AW.pick; }
+
+function awSelection() {
+  const sel = document.getSelection();
+  if (!sel || sel.isCollapsed || wEl("player-view").hidden) return null;
+  const text = sel.toString().replace(/\s+/g, " ").trim().replace(/^[¿¡"“«(]+|[.,;:!?"”»)]+$/g, "");
+  if (!text || text.length > 200) return null;
+  for (const lang of ["es", "en"]) {
+    const el = wEl(`${lang}-text`);
+    if (el.contains(sel.anchorNode) && el.contains(sel.focusNode))
+      return { lang, text, es: wEl("es-text").textContent, en: wEl("en-text").textContent };
+  }
+  return null;
+}
+
+function awSelectionChanged() {
+  if (AW.open) return;
+  const pick = awSelection();
+  clearTimeout(AW.hideTimer);
+  if (pick) {
+    AW.pick = pick;
+    wEl("addw-label").textContent = `Add “${pick.text.length > 28 ? pick.text.slice(0, 27) + "…" : pick.text}” to words`;
+    wEl("addw-bar").hidden = false;
+    wEl("addw-bar").classList.remove("added");
+    return;
+  }
+  // Tapping the button can clear the selection first: keep it a moment so the tap still lands.
+  AW.hideTimer = setTimeout(() => { AW.pick = null; if (!wEl("addw-bar").classList.contains("added")) wEl("addw-bar").hidden = true; }, 400);
+}
+
+const awWords = (sentence) => sentence.split(/\s+/).map((w) => w.replace(/^[¿¡"“«(\-–—]+|[.,;:!?"”»)\-–—…]+$/g, "")).filter(Boolean);
+
+function awOpen() {
+  const pick = AW.pick;
+  if (!pick || AW.open) return;
+  clearTimeout(AW.hideTimer);
+  AW.open = true;
+  wEl("addw-bar").hidden = true;
+  const other = pick.lang === "es" ? "en" : "es";
+  wEl(`addw-${pick.lang}`).value = pick.text;
+  wEl(`addw-${other}`).value = "";
+  wEl("addw-error").hidden = true;
+  // the other sentence, word by word: tapping words builds the other field (in sentence order)
+  const chips = wEl("addw-chips");
+  chips.innerHTML = "";
+  const words = awWords(pick[other]);
+  wEl("addw-hint").textContent = words.length ? `Tap words from the ${other === "es" ? "Spanish" : "English"} sentence, or type:` : "";
+  const picked = new Set();
+  words.forEach((w, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "addw-chip";
+    b.textContent = w;
+    b.lang = other;
+    b.onclick = () => {
+      picked.has(i) ? picked.delete(i) : picked.add(i);
+      b.classList.toggle("on", picked.has(i));
+      wEl(`addw-${other}`).value = [...picked].sort((a, b) => a - b).map((k) => words[k]).join(" ");
+      awValidate();
+    };
+    chips.append(b);
+  });
+  awValidate();
+  const audio = document.getElementById("audio");
+  AW.resume = !!audio && !audio.paused;
+  if (audio) audio.pause();
+  document.getSelection().removeAllRanges();
+  wEl("addw-dialog").showModal();
+}
+
+function awValidate() {
+  wEl("addw-save").disabled = !wEl("addw-es").value.trim() || !wEl("addw-en").value.trim();
+}
+
+async function awSubmit(e) {
+  e.preventDefault();
+  const body = { es: wEl("addw-es").value.trim(), en: wEl("addw-en").value.trim() };
+  if (!body.es || !body.en) return;
+  wEl("addw-save").disabled = true;
+  try {
+    const res = await net("api/words", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!res.ok) throw new Error(res.status);
+    const saved = await res.json();
+    try { W.list = JSON.parse(localStorage.getItem("words")) || W.list; } catch {}
+    W.list = [...W.list.filter((w) => w.id !== saved.id), saved];
+    wCache(W.list);
+    wEl("addw-dialog").close("added");
+    wEl("addw-label").textContent = `Added “${saved.es}” to words`;
+    wEl("addw-bar").classList.add("added");
+    wEl("addw-bar").hidden = false;
+    setTimeout(() => { wEl("addw-bar").hidden = true; wEl("addw-bar").classList.remove("added"); }, 2200);
+  } catch {
+    wEl("addw-error").textContent = "Couldn't add it. Check the connection to the Pi and try again.";
+    wEl("addw-error").hidden = false;
+    awValidate();
+  }
+}
+
+function awClosed() {
+  AW.open = false;
+  AW.pick = null;
+  if (wEl("addw-bar").classList.contains("added") === false) wEl("addw-bar").hidden = true;
+  const audio = document.getElementById("audio");
+  if (AW.resume && audio && !wEl("player-view").hidden) audio.play().catch(() => {});
+  AW.resume = false;
+}
+
+function initAddFromPlayer() {
+  document.addEventListener("selectionchange", awSelectionChanged);
+  const open = wEl("addw-open");
+  open.addEventListener("pointerdown", (e) => { e.preventDefault(); awOpen(); });  // before the tap clears the selection
+  open.onclick = awOpen;
+  wEl("addw-form").addEventListener("submit", awSubmit);
+  wEl("addw-es").oninput = wEl("addw-en").oninput = awValidate;
+  wEl("addw-cancel").onclick = () => wEl("addw-dialog").close();
+  wEl("addw-dialog").addEventListener("close", awClosed);
+  wEl("addw-dialog").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+  window.addEventListener("hashchange", () => { if (!AW.open) { AW.pick = null; wEl("addw-bar").hidden = true; } });
 }

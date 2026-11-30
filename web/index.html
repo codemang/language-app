@@ -379,6 +379,29 @@
     </form>
   </dialog>
 
+  <!-- Add a word from the player's sentence (words.js) -->
+  <div id="addw-bar" class="addw-bar" hidden>
+    <button id="addw-open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg><span id="addw-label"></span></button>
+  </div>
+  <dialog id="addw-dialog" class="pick addw">
+    <form method="dialog" id="addw-form" autocomplete="off">
+      <h3 tabindex="-1" autofocus>Add to Recent words</h3>
+      <div class="addw-body">
+        <label class="word-field"><span>Spanish</span>
+          <input id="addw-es" type="text" lang="es" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200"></label>
+        <label class="word-field"><span>English</span>
+          <input id="addw-en" type="text" lang="en" autocapitalize="off" maxlength="200"></label>
+        <p id="addw-hint" class="sub addw-hint"></p>
+        <div id="addw-chips" class="addw-chips"></div>
+        <p id="addw-error" class="offline-note" hidden></p>
+      </div>
+      <div class="pick-foot">
+        <button id="addw-cancel" type="button">Cancel</button>
+        <button id="addw-save" value="add" type="submit" class="primary" disabled>Add</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="verbs.js"></script>
   <script src="words.js"></script>
   <script src="app.js"></script>
