@@ -747,16 +747,20 @@ function route() {
   const pronouns = location.hash === "#/pronouns";
   const playing = !!m, settings = location.hash === "#/auto", verbs = !!vm || pronouns;
   const list = location.hash === "#/videos";
-  const home = !playing && !settings && !verbs && !list;  // "", "#/" or anything unknown
+  const wm = location.hash.match(/^#\/words(?:\/(practice))?$/);
+  const words = !!wm;
+  const home = !playing && !settings && !verbs && !list && !words;  // "", "#/" or anything unknown
   $("home-view").hidden = !home;
   $("list-view").hidden = !list;
   $("auto-view").hidden = !settings;
   $("verbs-view").hidden = !verbs;
   $("player-view").hidden = !playing;
+  if (!words) $("words-view").hidden = $("wordsp-view").hidden = true;
   window.scrollTo(0, 0);
   if (!verbs) leaveVerbs();
   if (playing) { openPlayer(decodeURIComponent(m[1])); return; }
   audio.pause(); saveState(true); openToken++; video = null; lesson = null;
+  if (words) { showWords(wm[1]); return; }
   if (pronouns) { $("verbs-back").href = "#/"; showPronouns(); return; }
   if (verbs) {
     $("verbs-back").href = vm[1] ? "#/verbs" : "#/";
@@ -768,6 +772,7 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 initVerbs();
+initWords();
 function wentOnline() {
   syncProgress();
   loadAuto();

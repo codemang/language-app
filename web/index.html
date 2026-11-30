@@ -35,7 +35,85 @@
         <span class="home-text"><span class="home-title">Pronouns</span><span class="home-desc">Me, te, lo, le, se lo… direct and indirect objects</span></span>
         <svg class="home-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg>
       </a>
+      <a href="#/words" class="home-card c-words">
+        <span class="home-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a2 2 0 0 1 2 2v1h-2V6H4v12h12v-1h2v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 4h6v2H7zm0 3h4v2H7zm0 3h6v2H7zm12.6-6 1.4 1.4-5 5L14 15l.6-2z"/></svg></span>
+        <span class="home-text"><span class="home-title">Recent words</span><span class="home-desc">Words you've come across, Spanish and English</span></span>
+        <svg class="home-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg>
+      </a>
     </nav>
+  </main>
+
+  <!-- Recent words -->
+  <main id="words-view" hidden>
+    <header class="player-head">
+      <a href="#/" class="back-link" aria-label="Home">
+        <svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>
+      </a>
+      <div class="player-title">
+        <h2>Recent words</h2>
+        <p id="words-sub" class="sub"></p>
+      </div>
+    </header>
+    <section id="words-practice-box" class="wp-box" hidden>
+      <div class="wp-box-text"><span class="wp-box-title">Practice</span><span id="words-practice-text" class="sub"></span></div>
+      <button id="words-practice" type="button" class="primary" onclick="location.hash='#/words/practice'">Start</button>
+    </section>
+    <form id="word-form" class="word-form" autocomplete="off">
+      <h3 id="word-form-title" class="section-title">Add a word</h3>
+      <label class="word-field"><span>Spanish</span>
+        <input id="word-es" type="text" lang="es" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" enterkeyhint="next"></label>
+      <label class="word-field"><span>English</span>
+        <input id="word-en" type="text" lang="en" autocapitalize="off" maxlength="200" enterkeyhint="done"></label>
+      <p id="word-error" class="offline-note" hidden></p>
+      <div class="word-actions">
+        <button id="word-cancel" type="button" hidden>Cancel</button>
+        <button id="word-save" type="submit" class="primary" disabled>Add</button>
+      </div>
+    </form>
+    <p id="words-note" class="offline-note" hidden></p>
+    <p id="words-empty" class="sub words-empty">No words yet. Add the first one above.</p>
+    <ul id="words-list" class="word-list" hidden></ul>
+  </main>
+
+  <!-- Recent words: practice (spaced repetition) -->
+  <main id="wordsp-view" hidden>
+    <header class="player-head">
+      <a href="#/words" class="back-link" aria-label="Back to words">
+        <svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>
+      </a>
+      <div class="player-title">
+        <h2>Practice words</h2>
+        <p id="wordsp-sub" class="sub"></p>
+      </div>
+    </header>
+    <div class="seg seg-sm" role="radiogroup" aria-label="Show first">
+      <button id="wp-first-es" type="button" role="radio" aria-checked="true">Spanish first</button>
+      <button id="wp-first-en" type="button" role="radio" aria-checked="false">English first</button>
+    </div>
+    <section id="wp-card" class="wp-card" aria-live="polite">
+      <span id="wp-new" class="wp-new" hidden>New</span>
+      <p id="wp-q-label" class="wp-label"></p>
+      <p id="wp-q" class="wp-word"></p>
+      <div id="wp-answer" hidden>
+        <p id="wp-a-label" class="wp-label"></p>
+        <p id="wp-a" class="wp-word wp-a"></p>
+      </div>
+    </section>
+    <div id="wp-actions" class="wp-actions">
+      <button id="wp-show" type="button" class="wp-show">Show answer</button>
+      <div id="wp-grades" class="wp-grades" hidden>
+        <button id="wp-again" type="button" class="g-again"><b>Again</b><span id="wp-again-t"></span></button>
+        <button id="wp-hard" type="button" class="g-hard"><b>Hard</b><span id="wp-hard-t"></span></button>
+        <button id="wp-good" type="button" class="g-good"><b>Good</b><span id="wp-good-t"></span></button>
+        <button id="wp-easy" type="button" class="g-easy"><b>Easy</b><span id="wp-easy-t"></span></button>
+      </div>
+      <p class="sub wp-hint">Think of the answer, then tap to check. Rate how well you knew it.</p>
+    </div>
+    <section id="wp-done" class="wp-done" hidden>
+      <h3 id="wp-done-title"></h3>
+      <p id="wp-done-text" class="sub"></p>
+      <button id="wp-again-all" type="button" class="primary">Back to words</button>
+    </section>
   </main>
 
   <!-- Video list -->
@@ -302,6 +380,7 @@
   </dialog>
 
   <script src="verbs.js"></script>
+  <script src="words.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

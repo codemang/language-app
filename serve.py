@@ -12,6 +12,11 @@ so the browser can seek inside the MP3s, plus a tiny conversion API:
   POST /api/auto?enabled=0|1       -> switch auto-convert on/off (off also cancels its running job)
   GET  /api/progress               -> {video id: {t, mode, frac, watched, updated}} (progress.py)
   POST /api/progress?id=<video id> -> body {t, mode, frac, watched, updated}; returns the merged entry
+  GET  /api/words                  -> [{id, es, en, added, updated}] (words.py)
+  POST /api/words                  -> body {es, en}; adds a word, returns it
+  POST /api/words?id=<word id>     -> body {es, en}; edits it, returns it
+  POST /api/words?id=<word id>&delete=1 -> deletes it
+  POST /api/words?id=<word id>&review=1 -> body {due, interval, ease, reps, lapses, reviewed}; saves its schedule
 
 Conversions run make_audio.py one at a time in the background. Finished lessons
 live in web/lessons/<video id>/; lesson.json there means "ready". Audio is kept
@@ -41,6 +46,7 @@ from dotenv import load_dotenv
 import autopilot
 import progress
 import storage
+import words
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
@@ -266,6 +272,8 @@ class Handler(SimpleHTTPRequestHandler):
             if on not in ("0", "1"):
                 return self._json({"error": "enabled=0|1"}, 400)
             return self._json(AUTOPILOT.set_enabled(on == "1"))
+        if url.path == "/api/words":
+            return self._words(method, parse_qs(url.query))
         q = parse_qs(url.query)
         video_id = (q.get("id") or [""])[0]
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", video_id):
@@ -290,6 +298,35 @@ class Handler(SimpleHTTPRequestHandler):
                 AUTOPILOT.wake()  # the next unwatched video becomes a target
             return self._json(saved) if saved else self._json({"error": "Bad progress"}, 400)
         return self._json({"error": "not found"}, 404)
+
+    def _body(self):
+        length = int(self.headers.get("Content-Length") or 0)
+        if not 0 < length <= 4096:
+            return None
+        try:
+            return json.loads(self.rfile.read(length))
+        except ValueError:
+            return None
+
+    def _words(self, method, q):
+        if method == "GET":
+            return self._json(words.load())
+        word_id = (q.get("id") or [""])[0]
+        if word_id and not re.fullmatch(r"[0-9a-f]{1,32}", word_id):
+            return self._json({"error": "Bad id"}, 400)
+        if word_id and (q.get("delete") or [""])[0] == "1":
+            return self._json({"ok": True}) if words.delete(word_id) else self._json({"error": "Unknown word"}, 404)
+        body = self._body()
+        if body is None:
+            return self._json({"error": "Bad body"}, 400)
+        if word_id and (q.get("review") or [""])[0] == "1":
+            w = words.review(word_id, body)
+            return self._json(w) if w else self._json({"error": "Unknown word, or bad schedule"}, 404)
+        if word_id:
+            w = words.edit(word_id, body)
+            return self._json(w) if w else self._json({"error": "Unknown word, or Spanish/English missing"}, 400)
+        w = words.add(body)
+        return self._json(w) if w else self._json({"error": "Spanish and English are both needed"}, 400)
 
     def do_GET(self):
         if self.path.startswith("/api/"):

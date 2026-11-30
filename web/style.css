@@ -462,10 +462,12 @@ code { font-size: 14px; }
 @media (hover: hover) { .home-card:hover { border-color: var(--tint); } }
 .home-card.c-verbs { --tint: #b45309; --tint-bg: #fef3c7; }
 .home-card.c-pron { --tint: #1d4ed8; --tint-bg: #dbeafe; }
+.home-card.c-words { --tint: #9d174d; --tint-bg: #fce7f3; }
 @media (prefers-color-scheme: dark) {
   .home-card { --tint: #4ade80; --tint-bg: #14301f; }
   .home-card.c-verbs { --tint: #fbbf24; --tint-bg: #3a2a0c; }
   .home-card.c-pron { --tint: #93c5fd; --tint-bg: #172a4a; }
+  .home-card.c-words { --tint: #f9a8d4; --tint-bg: #3d1a2c; }
 }
 .home-icon {
   flex: none; display: grid; place-items: center;
@@ -569,3 +571,68 @@ code { font-size: 14px; }
 .read-en { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
 .hl-p { color: var(--hl-p); font-weight: 600; }
 .hl-v { color: var(--accent); font-weight: 700; }
+
+/* Recent words */
+.word-form { display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.word-form .section-title { margin: 0; }
+.word-field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
+.word-field input {
+  font: inherit; font-size: 17px; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; width: 100%;
+}
+.word-field input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+.word-form .offline-note { margin: 0; }
+.word-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.word-actions button { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 15px; }
+.word-actions button[hidden] { display: none; }
+.word-actions .primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; padding: 9px 26px; }
+.word-actions .primary:disabled { opacity: .5; cursor: default; }
+.words-empty { margin: 0; text-align: center; }
+.words-empty[hidden], .word-list[hidden] { display: none; }
+.word-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.word-row { display: flex; align-items: center; gap: 4px; padding: 8px 6px 8px 14px; }
+.word-row + .word-row { border-top: 1px solid var(--border); }
+.word-row.editing { background: var(--track); }
+.word-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.word-es { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+.word-en { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.word-btn { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--muted); }
+.word-btn:active { background: var(--track); }
+.word-btn svg { width: 20px; height: 20px; fill: currentColor; }
+#words-sub, #wordsp-sub { text-transform: none; }
+
+/* Recent words: practice */
+.wp-box { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.wp-box-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.wp-box-title { font-weight: 700; font-size: 17px; }
+.wp-box-text .sub { margin: 0; font-size: 14px; }
+.wp-box .primary, .wp-done .primary { flex: none; border: 0; border-radius: 999px; padding: 10px 22px; background: var(--accent); color: var(--accent-text); font-weight: 600; font-size: 15px; }
+.wp-box .primary:disabled { opacity: .45; cursor: default; }
+.word-due { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.wp-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 18px; min-height: 220px;
+  display: flex; flex-direction: column; justify-content: center; text-align: center; cursor: pointer; }
+.wp-new { position: absolute; top: 12px; right: 14px; font-size: 12px; font-weight: 700; color: var(--hl-p); text-transform: uppercase; letter-spacing: .05em; }
+.wp-label { margin: 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.wp-word { margin: 4px 0 0; font-size: 30px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+#wp-answer { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+.wp-a { color: var(--accent); font-size: 24px; }
+.wp-actions { display: flex; flex-direction: column; gap: 10px; }
+.wp-actions[hidden], .wp-card[hidden], .wp-done[hidden] { display: none; }
+.wp-show { border: 0; border-radius: 14px; padding: 16px; background: var(--accent); color: var(--accent-text); font-size: 17px; font-weight: 700; }
+.wp-grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.wp-grades[hidden] { display: none; }
+.wp-grades button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface); font-size: 15px; }
+.wp-grades button span { font-size: 12px; color: var(--muted); }
+.wp-grades .g-again b { color: #b91c1c; }
+.wp-grades .g-hard b { color: var(--hl-p); }
+.wp-grades .g-good b { color: var(--accent); }
+.wp-grades .g-easy b { color: #1d4ed8; }
+@media (prefers-color-scheme: dark) {
+  .wp-grades .g-again b { color: #f87171; }
+  .wp-grades .g-easy b { color: #93c5fd; }
+}
+.wp-hint { margin: 0; text-align: center; font-size: 13px; }
+.wp-done { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 30px 10px; }
+.wp-done h3 { margin: 0; font-size: 20px; }
+.wp-done .sub { margin: 0 0 12px; }
