@@ -116,6 +116,36 @@
     </section>
   </main>
 
+  <!-- One verb from the dictionary: meanings and every tense -->
+  <main id="dict-view" hidden>
+    <header class="player-head">
+      <a href="#/verbs" class="back-link" aria-label="Back to verbs">
+        <svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>
+      </a>
+      <div class="player-title">
+        <h2 id="dict-verb" lang="es"></h2>
+        <p id="dict-sub" class="sub"></p>
+      </div>
+    </header>
+    <p id="dict-loading" class="sub verbs-loading" hidden>Loading…</p>
+    <p id="dict-error" class="offline-note" hidden></p>
+    <div id="dict-body" class="dict-body" hidden>
+      <section class="dict-card">
+        <ol id="dict-meanings" class="dict-meanings"></ol>
+        <button id="dict-more" type="button" class="group-bulk dict-more" hidden></button>
+        <p id="dict-facts" class="dict-facts"></p>
+      </section>
+      <div class="seg seg-sm" role="radiogroup" aria-label="Mood">
+        <button id="dict-mood-Indicative" type="button" role="radio">Indicative</button>
+        <button id="dict-mood-Subjunctive" type="button" role="radio">Subjunctive</button>
+        <button id="dict-mood-Imperative" type="button" role="radio">Commands</button>
+      </div>
+      <p class="sub read-key"><span class="irr">orange</span> = irregular · <span class="vos-key">vosotros</span> is used in Spain</p>
+      <div id="dict-tables" class="dict-tables"></div>
+      <p class="sub dict-credit">From <a id="dict-wiki" target="_blank" rel="noopener">Wiktionary</a>, CC BY-SA.</p>
+    </div>
+  </main>
+
   <!-- Video list -->
   <main id="list-view" hidden>
     <header>
@@ -198,6 +228,15 @@
       </button>
     </div>
     <p id="verb-mode-help" class="sub mode-help" hidden></p>
+    <div id="dict-search" class="dict-search" hidden>
+      <div class="dict-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+        <input id="dict-q" type="search" placeholder="Look up any verb, Spanish or English" aria-label="Look up a verb"
+          autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+        <button id="dict-clear" type="button" aria-label="Clear" hidden><svg viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button>
+      </div>
+      <ul id="dict-results" class="mini-list dict-results" hidden></ul>
+    </div>
     <section id="col-page" class="col-page" hidden>
       <a id="col-all" class="col-btn primary" href="#/verbs">All verbs</a>
       <button id="col-pick" type="button" class="col-btn">Choose my own verbs</button>
@@ -404,6 +443,7 @@
 
   <script src="verbs.js"></script>
   <script src="words.js"></script>
+  <script src="dict.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

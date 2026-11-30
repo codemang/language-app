@@ -113,6 +113,7 @@ function readIndex(idx) {
 // "drill" (a session or the pronouns), "none" (still loading / error)
 function showParts(part) {
   V.el("verbs-list").hidden = part !== "top";
+  V.el("dict-search").hidden = part !== "top";
   V.el("verbs-dl").hidden = part !== "col";
   V.el("col-page").hidden = part !== "col";
   V.el("verb-drill").hidden = part !== "drill";

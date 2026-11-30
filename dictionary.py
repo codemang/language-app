@@ -292,8 +292,15 @@ def main():
         if b.get("base"):  # reflexive made from its base: its own forms, plus a share of the base's
             own = sum(freq.get(f, 0) for f in [word, b["ger"]] + b["t"]["imp"] if f)
             score = own * 3 + score * 0.3
-        short = "; ".join(b["en"][:3])
-        index.append((score, word, short[:90], int(irregular)))
+        # up to ~90 characters of meanings, cut between meanings (never mid-word)
+        short = ""
+        for g in b["en"][:4]:
+            if short and len(short) + 2 + len(g) > 90:
+                break
+            short = f"{short}; {g}" if short else g
+        if len(short) > 90:
+            short = short[:90].rsplit(" ", 1)[0].rstrip(",;") + "…"
+        index.append((score, word, short, int(irregular)))
     index.sort(key=lambda x: (-x[0], x[1]))
     (OUT / "index.json").write_text(json.dumps({"verbs": [[w, en, irr] for _, w, en, irr in index]},
                                                ensure_ascii=False, separators=(",", ":")))
