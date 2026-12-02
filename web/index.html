@@ -119,7 +119,7 @@
   <!-- One verb from the dictionary: meanings and every tense -->
   <main id="dict-view" hidden>
     <header class="player-head">
-      <a href="#/verbs" class="back-link" aria-label="Back to verbs">
+      <a href="#/verbs" id="dict-back" class="back-link" aria-label="Back">
         <svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>
       </a>
       <div class="player-title">
@@ -134,6 +134,13 @@
         <ol id="dict-meanings" class="dict-meanings"></ol>
         <button id="dict-more" type="button" class="group-bulk dict-more" hidden></button>
         <p id="dict-facts" class="dict-facts"></p>
+        <div class="mc-add-row">
+          <button id="mc-add" type="button" class="col-btn mc-add-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+            Add to collection
+          </button>
+          <p id="mc-in" class="sub mc-in" hidden></p>
+        </div>
       </section>
       <div class="seg seg-sm" role="radiogroup" aria-label="Mood">
         <button id="dict-mood-Indicative" type="button" role="radio">Indicative</button>
@@ -143,6 +150,36 @@
       <p class="sub read-key"><span class="irr">orange</span> = irregular · <span class="vos-key">vosotros</span> is used in Spain</p>
       <div id="dict-tables" class="dict-tables"></div>
       <p class="sub dict-credit">From <a id="dict-wiki" target="_blank" rel="noopener">Wiktionary</a>, CC BY-SA.</p>
+    </div>
+  </main>
+
+  <!-- My collections: one collection (mycols.js) -->
+  <main id="mycol-view" hidden>
+    <header class="player-head">
+      <a href="#/verbs" class="back-link" aria-label="Back to verbs">
+        <svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>
+      </a>
+      <div class="player-title">
+        <h2 id="mycol-title"></h2>
+        <p id="mycol-sub" class="sub"></p>
+      </div>
+    </header>
+    <p id="mycol-note" class="offline-note" hidden></p>
+    <div id="mycol-body" class="col-page">
+      <div class="dict-search">
+        <div class="dict-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+          <input id="mycol-q" type="search" placeholder="Add a verb, Spanish or English" aria-label="Add a verb"
+            autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+        </div>
+        <ul id="mycol-results" class="mini-list dict-results mc-results" hidden></ul>
+      </div>
+      <p id="mycol-empty" class="sub words-empty">No verbs yet. Type above to add some, or tap <b>Add to collection</b> on any verb's page.</p>
+      <ul id="mycol-verbs" class="mini-list mc-verbs"></ul>
+      <div class="mc-actions">
+        <button id="mycol-rename" type="button" class="group-bulk">Rename</button>
+        <button id="mycol-delete" type="button" class="group-bulk mc-danger">Delete collection</button>
+      </div>
     </div>
   </main>
 
@@ -251,6 +288,15 @@
     </section>
     <p id="verbs-error" class="offline-note" hidden></p>
     <p id="verbs-loading" class="sub verbs-loading" hidden>Loading…</p>
+    <section id="my-cols" class="my-cols" hidden>
+      <div class="group-head mc-head">
+        <h3 class="section-title">My collections</h3>
+        <button id="my-cols-new" type="button" class="group-bulk">+ New</button>
+      </div>
+      <p id="my-cols-empty" class="sub" hidden>Make your own: look up a verb above and tap <b>Add to collection</b>.</p>
+      <ul id="my-cols-list" class="mini-list"></ul>
+    </section>
+    <h3 id="verbs-list-title" class="section-title verbs-list-title" hidden>Collections with audio</h3>
     <ul id="verbs-list" class="mini-list"></ul>
     <div id="verb-drill" class="verb-drill" hidden>
       <button id="drill-opts" class="opts-sum" type="button" aria-haspopup="dialog">
@@ -441,9 +487,39 @@
     </form>
   </dialog>
 
+  <!-- Add the dictionary's verb to my collections (mycols.js) -->
+  <dialog id="mc-dialog" class="pick">
+    <form method="dialog" autocomplete="off">
+      <h3 tabindex="-1" autofocus>Add <span id="mc-dialog-verb" lang="es"></span> to</h3>
+      <ul id="mc-dialog-list" class="pick-list"></ul>
+      <div class="mc-new">
+        <input id="mc-new-name" type="text" placeholder="New collection" aria-label="New collection name" maxlength="60" enterkeyhint="done">
+        <button id="mc-new-make" type="button" disabled>Create</button>
+      </div>
+      <p id="mc-dialog-error" class="offline-note" hidden></p>
+      <div class="pick-foot"><button value="done" type="submit" class="primary">Done</button></div>
+    </form>
+  </dialog>
+
+  <!-- Name a collection: new or rename (mycols.js) -->
+  <dialog id="mcname-dialog" class="pick">
+    <form method="dialog" id="mcname-form" autocomplete="off">
+      <h3 id="mcname-title">New collection</h3>
+      <div class="addw-body">
+        <label class="word-field"><span>Name</span><input id="mcname-input" type="text" maxlength="60" enterkeyhint="done"></label>
+        <p id="mcname-error" class="offline-note" hidden></p>
+      </div>
+      <div class="pick-foot">
+        <button id="mcname-cancel" type="button">Cancel</button>
+        <button id="mcname-save" value="save" type="submit" class="primary" disabled>Save</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="verbs.js"></script>
   <script src="words.js"></script>
   <script src="dict.js"></script>
+  <script src="mycols.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

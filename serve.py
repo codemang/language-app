@@ -17,6 +17,10 @@ so the browser can seek inside the MP3s, plus a tiny conversion API:
   POST /api/words?id=<word id>     -> body {es, en}; edits it, returns it
   POST /api/words?id=<word id>&delete=1 -> deletes it
   POST /api/words?id=<word id>&review=1 -> body {due, interval, ease, reps, lapses, reviewed}; saves its schedule
+  GET  /api/collections            -> [{id, title, verbs, created, updated}] (mycols.py)
+  POST /api/collections            -> body {title, verb?}; makes a collection, returns it
+  POST /api/collections?id=<id>    -> body {title} | {add: verb} | {remove: verb}; returns it
+  POST /api/collections?id=<id>&delete=1 -> deletes it
 
 Conversions run make_audio.py one at a time in the background. Finished lessons
 live in web/lessons/<video id>/; lesson.json there means "ready". Audio is kept
@@ -46,6 +50,7 @@ from dotenv import load_dotenv
 import autopilot
 import progress
 import storage
+import mycols
 import words
 
 ROOT = Path(__file__).resolve().parent
@@ -274,6 +279,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(AUTOPILOT.set_enabled(on == "1"))
         if url.path == "/api/words":
             return self._words(method, parse_qs(url.query))
+        if url.path == "/api/collections":
+            return self._cols(method, parse_qs(url.query))
         q = parse_qs(url.query)
         video_id = (q.get("id") or [""])[0]
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", video_id):
@@ -327,6 +334,23 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(w) if w else self._json({"error": "Unknown word, or Spanish/English missing"}, 400)
         w = words.add(body)
         return self._json(w) if w else self._json({"error": "Spanish and English are both needed"}, 400)
+
+    def _cols(self, method, q):
+        if method == "GET":
+            return self._json(mycols.load())
+        col_id = (q.get("id") or [""])[0]
+        if col_id and not re.fullmatch(r"[0-9a-f]{1,32}", col_id):
+            return self._json({"error": "Bad id"}, 400)
+        if col_id and (q.get("delete") or [""])[0] == "1":
+            return self._json({"ok": True}) if mycols.delete(col_id) else self._json({"error": "Unknown collection"}, 404)
+        body = self._body()
+        if body is None:
+            return self._json({"error": "Bad body"}, 400)
+        if col_id:
+            c = mycols.update(col_id, body)
+            return self._json(c) if c else self._json({"error": "Unknown collection, or bad change"}, 400)
+        c = mycols.create(body)
+        return self._json(c) if c else self._json({"error": "A name is needed"}, 400)
 
     def do_GET(self):
         if self.path.startswith("/api/"):

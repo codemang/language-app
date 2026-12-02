@@ -693,3 +693,30 @@ code { font-size: 14px; }
 .dict-tense td.none { color: var(--muted); }
 .dict-credit { margin: 0; text-align: center; font-size: 13px; }
 .dict-credit a { color: inherit; }
+
+/* My collections (mycols.js) */
+.my-cols { display: flex; flex-direction: column; gap: 0; }
+.my-cols[hidden], .verbs-list-title[hidden] { display: none; }
+.mc-head { justify-content: space-between; align-items: center; margin: 0 0 8px; }
+.mc-head .section-title { margin: 0; }
+.my-cols > .sub { margin: 0; }
+.verbs-list-title { margin: 0 0 -10px; }
+.mc-add-row { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.mc-add-btn { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.mc-add-btn svg { width: 20px; height: 20px; fill: currentColor; }
+.mc-in { margin: 0; text-align: center; text-transform: none; }
+#mycol-sub, #mycol-title { text-transform: none; }
+.mc-results .mc-plus { flex: none; color: var(--accent); font-weight: 600; font-size: 14px; }
+.mc-results li.added .mc-plus { color: var(--muted); font-weight: 400; }
+.mc-verbs .t { flex: none; font-weight: 600; }
+.mc-verbs .d { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: normal; }
+.mc-verbs[hidden], #mycol-body[hidden] { display: none; }
+.mc-actions { display: flex; justify-content: space-between; margin-top: 4px; }
+.mc-danger { color: #d33; }
+.mc-new { display: flex; gap: 8px; padding: 12px 18px 0; }
+.mc-new input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+.mc-new button { font: inherit; font-weight: 600; color: var(--accent-text); background: var(--accent); border: 0; border-radius: 10px; padding: 8px 14px; }
+.mc-new button:disabled { opacity: .5; }
+#mc-dialog .offline-note { margin: 8px 18px 0; }
+#mc-dialog h3:focus { outline: none; }
+#mc-dialog-list[hidden] { display: none; }

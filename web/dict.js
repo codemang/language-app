@@ -148,6 +148,7 @@ async function showDictVerb(verb) {
   const wiki = dEl("dict-wiki");
   wiki.href = `https://en.wiktionary.org/wiki/${encodeURIComponent(d.base || d.verb)}#Spanish`;
   renderDictTables();
+  dictVerbShown(d.verb);
   window.scrollTo(0, 0);
 }
 

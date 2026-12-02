@@ -747,14 +747,15 @@ if ("mediaSession" in navigator) {
 function route() {
   const m = location.hash.match(/^#\/play\/(.+)$/);
   const dm = location.hash.match(/^#\/verbs\/d\/(.+)$/);  // one verb from the dictionary
-  const vm = !dm && location.hash.match(/^#\/verbs(?:\/(.+))?$/);
+  const mm = location.hash.match(/^#\/verbs\/m\/([0-9a-f]+)$/);  // one of my collections
+  const vm = !dm && !mm && location.hash.match(/^#\/verbs(?:\/(.+))?$/);
   const pronouns = location.hash === "#/pronouns";
   const playing = !!m, settings = location.hash === "#/auto", verbs = !!vm || pronouns;
   const list = location.hash === "#/videos";
   const wm = location.hash.match(/^#\/words(?:\/(practice))?$/);
   const words = !!wm;
-  const dict = !!dm;
-  const home = !playing && !settings && !verbs && !list && !words && !dict;  // "", "#/" or anything unknown
+  const dict = !!dm, mycol = !!mm;
+  const home = !playing && !settings && !verbs && !list && !words && !dict && !mycol;  // "", "#/" or anything unknown
   $("home-view").hidden = !home;
   $("list-view").hidden = !list;
   $("auto-view").hidden = !settings;
@@ -762,12 +763,14 @@ function route() {
   $("player-view").hidden = !playing;
   if (!words) $("words-view").hidden = $("wordsp-view").hidden = true;
   $("dict-view").hidden = !dict;
+  $("mycol-view").hidden = !mycol;
   window.scrollTo(0, 0);
   if (!verbs) leaveVerbs();
   if (playing) { openPlayer(decodeURIComponent(m[1])); return; }
   audio.pause(); saveState(true); openToken++; video = null; lesson = null;
   if (words) { showWords(wm[1]); return; }
   if (dict) { showDictVerb(decodeURIComponent(dm[1])); return; }
+  if (mycol) { showMyCol(mm[1]); return; }
   if (pronouns) { $("verbs-back").href = "#/"; showPronouns(); return; }
   if (verbs) {
     $("verbs-back").href = vm[1] ? "#/verbs" : "#/";
@@ -781,6 +784,7 @@ window.addEventListener("hashchange", route);
 initVerbs();
 initWords();
 initDict();
+initMyCols();
 function wentOnline() {
   syncProgress();
   loadAuto();
