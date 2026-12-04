@@ -362,6 +362,13 @@ async function downloadCollection(c) {
       }
     };
     await Promise.all(Array.from({ length: 6 }, worker));
+    // each verb's dictionary page, for the irregular forms in Read all (optional)
+    for (const v of c.verbs) {
+      try {
+        const res = await fetch(`dict/v/${encodeURIComponent(v)}.json?dl=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) await cache.put(new URL(`dict/v/${encodeURIComponent(v)}.json`, location.href).href, res);
+      } catch {}
+    }
     // the lists last, so they never point at clips that aren't saved
     for (const d of [...docs, ...lists]) await cache.put(url(d.path), new Response(d.text, { headers: { "Content-Type": "application/json" } }));
     const saved = savedVerbs();
@@ -588,14 +595,14 @@ function quizCards() {
     const tense = several ? `${v.verb} · ${t.label}` : t.label;  // which verb, in a mixed session
     if (t.single) {
       const en = t.en.replace(/^Infinitive: /, "");
-      cards.push({ ctx: tense, en, en_clip: t.en_clip, es: t.single.es, clip: t.single.clip, group: tense, read_en: en, parts: t.single.parts });
+      cards.push({ ctx: tense, en, en_clip: t.en_clip, es: t.single.es, clip: t.single.clip, group: tense, read_en: en, parts: t.single.parts, verb: v.verb, tense: t.id });
       continue;
     }
     // The tense intro is the yo sentence; other pronouns get their cue ("She form."),
     // with the intro shown above as the model sentence.
     for (const p of v.pronouns.filter((p) => s.pronouns.includes(p.id) && t.forms[p.id])) {
       const f = t.forms[p.id], model = t.en.replace(/^[^:]*: /, "");
-      const read = { group: tense, read_en: f.en || (p.id === "yo" ? model : p.cue), parts: f.parts };
+      const read = { group: tense, read_en: f.en || (p.id === "yo" ? model : p.cue), parts: f.parts, verb: v.verb, tense: t.id, pron: p.id };
       cards.push(p.id === "yo" ? { ctx: tense, en: model, en_clip: t.en_clip, es: f.es, clip: f.clip, ...read }
         : { ctx: `${tense} · ${model}`, en: p.cue, en_clip: p.cue_clip, es: f.es, clip: f.clip, ...read });
     }
@@ -608,9 +615,32 @@ function quizStart() {
   quizRender();
 }
 
-// ---------- Learn, Read all: every sentence at once, Spanish over English,
-// the pronoun and the verb in color (from each sentence's "parts"). Tap one to hear it.
+// ---------- Learn, Read all: every sentence at once, Spanish over English. Tap one to hear it.
+// The verb is in color when that form is irregular (from the verb dictionary,
+// dict/v/<verb>.json, built by dictionary.py); in the pronoun drill the pronoun is.
 // Uses the same sentences as Practice (quizCards), but lives under Learn.
+
+// The drill's tense / pronoun -> the dictionary's tense and person (0 yo ... 5 ellos)
+const IRR_TENSE = { present: "pres", preterite: "pret", imperfect: "impf", imperative: "imp" };
+const IRR_SLOT = { yo: 0, tu: 1, usted: 2, el: 2, ella: 2, nosotros: 3, nosotras: 3, ustedes: 5, ellos: 5, ellas: 5 };
+V.dict = new Map();  // verb -> dict/v/<verb>.json, or null when it couldn't be loaded
+
+async function loadVerbDict(verbs) {
+  const todo = verbs.filter((v) => !V.dict.has(v));
+  await Promise.all(todo.map(async (v) => {
+    try {
+      const res = await fetch(`dict/v/${encodeURIComponent(v)}.json`);
+      if (res.ok) V.dict.set(v, await res.json());
+    } catch {}  // offline and never seen: try again next time
+  }));
+  return todo.some((v) => V.dict.has(v));
+}
+
+function irregular(c) {
+  const d = V.dict.get(c.verb), t = d && d.tenses.find((x) => x.id === IRR_TENSE[c.tense]);
+  const f = t && t.forms[IRR_SLOT[c.pron]];
+  return !!(f && f[1]);
+}
 
 function setRead(on) {
   const s = verbSel(); s.read = on; saveVerbSel(s);
@@ -631,12 +661,14 @@ function renderReadView() {
 
 function spanishParts(el, c) {
   if (!c.parts) { el.textContent = c.es; return; }
+  const irr = V.kind === "verb" && irregular(c);
   c.parts.forEach(([text, kind], i) => {
     if (i) el.append(" ");
+    if (V.kind === "verb" && (kind === "p" || !irr)) kind = "";  // verbs: only an irregular verb is colored
     if (!kind) { el.append(text); return; }
     const [, word, punct] = text.match(/^(.*?)([.,;:!?]*)$/);  // the full stop stays uncolored
     const span = document.createElement("span");
-    span.className = kind === "p" ? "hl-p" : "hl-v";
+    span.className = V.kind === "verb" ? "irr" : kind === "p" ? "hl-p" : "hl-v";
     span.textContent = word;
     el.append(span, punct);
   });
@@ -644,6 +676,12 @@ function spanishParts(el, c) {
 
 function renderRead() {
   if (!V.data) return;
+  if (V.kind === "verb") {
+    const verbs = V.data.verbs.map((v) => v.verb), data = V.data;
+    loadVerbDict(verbs).then((more) => { if (more && V.data === data && !V.el("learn-read").hidden) renderRead(); });
+  }
+  V.el("read-key-verb").hidden = V.kind !== "verb";
+  V.el("read-key-pron").hidden = V.kind === "verb";
   const cards = quizCards(), list = V.el("learn-read-list");
   list.innerHTML = "";
   let group = null;

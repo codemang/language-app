@@ -1,0 +1,1327 @@
+{
+ "groups": [
+  {
+   "id": "en",
+   "title": "en",
+   "note": "Where English says about, of, into, to, or nothing",
+   "items": [
+    {
+     "verb": "pensar en",
+     "meaning": "to think about",
+     "trap": "not pensar sobre",
+     "en": "I'm always thinking about you.",
+     "en_clip": "clips/9cc5ca0706461945.mp3",
+     "es": "Siempre pienso en ti.",
+     "clip": "clips/2949e060fb33a908.mp3",
+     "parts": [
+      [
+       "Siempre",
+       ""
+      ],
+      [
+       "pienso",
+       "v"
+      ],
+      [
+       "en",
+       "p"
+      ],
+      [
+       "ti.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "consistir en",
+     "meaning": "to consist of",
+     "trap": "not consistir de",
+     "en": "The plan consists of three steps.",
+     "en_clip": "clips/f0804757f25f1a4e.mp3",
+     "es": "El plan consiste en tres pasos.",
+     "clip": "clips/98c4d7e8b40d5381.mp3",
+     "parts": [
+      [
+       "El plan",
+       ""
+      ],
+      [
+       "consiste",
+       "v"
+      ],
+      [
+       "en",
+       "p"
+      ],
+      [
+       "tres pasos.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "fijarse en",
+     "meaning": "to notice",
+     "trap": "",
+     "en": "Did you notice the color?",
+     "en_clip": "clips/f133d2d12e1257f5.mp3",
+     "es": "¿Te fijaste en el color?",
+     "clip": "clips/ef73132a68274ca6.mp3",
+     "parts": [
+      [
+       "¿Te",
+       ""
+      ],
+      [
+       "fijaste",
+       "v"
+      ],
+      [
+       "en",
+       "p"
+      ],
+      [
+       "el color?",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "entrar en",
+     "meaning": "to go into, to enter",
+     "trap": "English has no preposition (Latin America also says entrar a)",
+     "en": "We went into the restaurant.",
+     "en_clip": "clips/581e4d6b95e7d56e.mp3",
+     "es": "Entramos en el restaurante.",
+     "clip": "clips/bd62ff2c6caf84c2.mp3",
+     "parts": [
+      [
+       "Entramos",
+       "v"
+      ],
+      [
+       "en",
+       "p"
+      ],
+      [
+       "el restaurante.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "tardar en",
+     "meaning": "to take (time) to",
+     "trap": "not tardar a",
+     "en": "It took him an hour to arrive.",
+     "en_clip": "clips/e56c87f325818f0f.mp3",
+     "es": "Tardó una hora en llegar.",
+     "clip": "clips/ffe99b86ad1bed5b.mp3",
+     "parts": [
+      [
+       "Tardó",
+       "v"
+      ],
+      [
+       "una hora",
+       ""
+      ],
+      [
+       "en",
+       "p"
+      ],
+      [
+       "llegar.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "convertirse en",
+     "meaning": "to turn into",
+     "trap": "",
+     "en": "The caterpillar turned into a butterfly.",
+     "en_clip": "clips/6433e5273dfced66.mp3",
+     "es": "La oruga se convirtió en mariposa.",
+     "clip": "clips/23851c94b7b286df.mp3",
+     "parts": [
+      [
+       "La oruga se",
+       ""
+      ],
+      [
+       "convirtió",
+       "v"
+      ],
+      [
+       "en",
+       "p"
+      ],
+      [
+       "mariposa.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "confiar en",
+     "meaning": "to trust",
+     "trap": "English has no preposition",
+     "en": "I trust my sister.",
+     "en_clip": "clips/64ccce762a3a6c2c.mp3",
+     "es": "Confío en mi hermana.",
+     "clip": "clips/8af7083c14466159.mp3",
+     "parts": [
+      [
+       "Confío",
+       "v"
+      ],
+      [
+       "en",
+       "p"
+      ],
+      [
+       "mi hermana.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "quedar en",
+     "meaning": "to agree to",
+     "trap": "",
+     "en": "We agreed to meet at eight.",
+     "en_clip": "clips/6e3e3204d26262b8.mp3",
+     "es": "Quedamos en vernos a las ocho.",
+     "clip": "clips/d6ef84dffe2f2049.mp3",
+     "parts": [
+      [
+       "Quedamos",
+       "v"
+      ],
+      [
+       "en",
+       "p"
+      ],
+      [
+       "vernos a las ocho.",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de",
+   "title": "de",
+   "note": "Where English says with, on, at, to, or nothing",
+   "items": [
+    {
+     "verb": "enamorarse de",
+     "meaning": "to fall in love with",
+     "trap": "not con",
+     "en": "She fell in love with her neighbor.",
+     "en_clip": "clips/69f0f596e51ac829.mp3",
+     "es": "Se enamoró de su vecino.",
+     "clip": "clips/8bc4a37bc1ce78bc.mp3",
+     "parts": [
+      [
+       "Se",
+       ""
+      ],
+      [
+       "enamoró",
+       "v"
+      ],
+      [
+       "de",
+       "p"
+      ],
+      [
+       "su vecino.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "depender de",
+     "meaning": "to depend on",
+     "trap": "not en",
+     "en": "It depends on the weather.",
+     "en_clip": "clips/b1ce2fab0bd983c7.mp3",
+     "es": "Depende del tiempo.",
+     "clip": "clips/09b88c9a606cebf2.mp3",
+     "parts": [
+      [
+       "Depende",
+       "v"
+      ],
+      [
+       "del",
+       "p"
+      ],
+      [
+       "tiempo.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "reírse de",
+     "meaning": "to laugh at",
+     "trap": "not a",
+     "en": "Don't laugh at me.",
+     "en_clip": "clips/88104a9225e6992f.mp3",
+     "es": "No te rías de mí.",
+     "clip": "clips/fd97970d36367481.mp3",
+     "parts": [
+      [
+       "No te",
+       ""
+      ],
+      [
+       "rías",
+       "v"
+      ],
+      [
+       "de",
+       "p"
+      ],
+      [
+       "mí.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "acordarse de",
+     "meaning": "to remember",
+     "trap": "English has no preposition",
+     "en": "I don't remember his name.",
+     "en_clip": "clips/5d26f742b94f4b85.mp3",
+     "es": "No me acuerdo de su nombre.",
+     "clip": "clips/35a96c7282377abc.mp3",
+     "parts": [
+      [
+       "No me",
+       ""
+      ],
+      [
+       "acuerdo",
+       "v"
+      ],
+      [
+       "de",
+       "p"
+      ],
+      [
+       "su nombre.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "olvidarse de",
+     "meaning": "to forget",
+     "trap": "English has no preposition",
+     "en": "I forgot my keys.",
+     "en_clip": "clips/16e8ba56e4d92e86.mp3",
+     "es": "Me olvidé de las llaves.",
+     "clip": "clips/8cebb1686c39b47f.mp3",
+     "parts": [
+      [
+       "Me",
+       ""
+      ],
+      [
+       "olvidé",
+       "v"
+      ],
+      [
+       "de",
+       "p"
+      ],
+      [
+       "las llaves.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "darse cuenta de",
+     "meaning": "to realize",
+     "trap": "English has no preposition",
+     "en": "I realized the mistake.",
+     "en_clip": "clips/4d433f84feb44c70.mp3",
+     "es": "Me di cuenta del error.",
+     "clip": "clips/49c439d0c702b96d.mp3",
+     "parts": [
+      [
+       "Me",
+       ""
+      ],
+      [
+       "di cuenta",
+       "v"
+      ],
+      [
+       "del",
+       "p"
+      ],
+      [
+       "error.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "disfrutar de",
+     "meaning": "to enjoy",
+     "trap": "English has no preposition",
+     "en": "We enjoyed the trip.",
+     "en_clip": "clips/d7b96607b16e421d.mp3",
+     "es": "Disfrutamos del viaje.",
+     "clip": "clips/bab1922425e745d7.mp3",
+     "parts": [
+      [
+       "Disfrutamos",
+       "v"
+      ],
+      [
+       "del",
+       "p"
+      ],
+      [
+       "viaje.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "despedirse de",
+     "meaning": "to say goodbye to",
+     "trap": "not a",
+     "en": "He said goodbye to his friends.",
+     "en_clip": "clips/3ea1784ade57e113.mp3",
+     "es": "Se despidió de sus amigos.",
+     "clip": "clips/56dc8aa1c13edcf7.mp3",
+     "parts": [
+      [
+       "Se",
+       ""
+      ],
+      [
+       "despidió",
+       "v"
+      ],
+      [
+       "de",
+       "p"
+      ],
+      [
+       "sus amigos.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "tratar de",
+     "meaning": "to try to",
+     "trap": "not a",
+     "en": "I'm trying to sleep.",
+     "en_clip": "clips/6e8ab2c14d060b84.mp3",
+     "es": "Estoy tratando de dormir.",
+     "clip": "clips/9ab7c88a20a5f903.mp3",
+     "parts": [
+      [
+       "Estoy",
+       ""
+      ],
+      [
+       "tratando",
+       "v"
+      ],
+      [
+       "de",
+       "p"
+      ],
+      [
+       "dormir.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "dejar de",
+     "meaning": "to stop (doing)",
+     "trap": "",
+     "en": "I stopped smoking.",
+     "en_clip": "clips/0740f2406e8f8021.mp3",
+     "es": "Dejé de fumar.",
+     "clip": "clips/c4ae88e7faa732c2.mp3",
+     "parts": [
+      [
+       "Dejé",
+       "v"
+      ],
+      [
+       "de",
+       "p"
+      ],
+      [
+       "fumar.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "acabar de",
+     "meaning": "to have just (done)",
+     "trap": "",
+     "en": "I just ate.",
+     "en_clip": "clips/7cec47f5976936e8.mp3",
+     "es": "Acabo de comer.",
+     "clip": "clips/424120ca461e059d.mp3",
+     "parts": [
+      [
+       "Acabo",
+       "v"
+      ],
+      [
+       "de",
+       "p"
+      ],
+      [
+       "comer.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "quejarse de",
+     "meaning": "to complain about",
+     "trap": "not sobre",
+     "en": "She complains about everything.",
+     "en_clip": "clips/60102e8d71f46189.mp3",
+     "es": "Se queja de todo.",
+     "clip": "clips/490e82b2e4776764.mp3",
+     "parts": [
+      [
+       "Se",
+       ""
+      ],
+      [
+       "queja",
+       "v"
+      ],
+      [
+       "de",
+       "p"
+      ],
+      [
+       "todo.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "encargarse de",
+     "meaning": "to take care of",
+     "trap": "",
+     "en": "I'll take care of the tickets.",
+     "en_clip": "clips/b4d32a05fc803719.mp3",
+     "es": "Yo me encargo de los boletos.",
+     "clip": "clips/c73640ac4a666afa.mp3",
+     "parts": [
+      [
+       "Yo me",
+       ""
+      ],
+      [
+       "encargo",
+       "v"
+      ],
+      [
+       "de",
+       "p"
+      ],
+      [
+       "los boletos.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "salir de",
+     "meaning": "to leave (a place)",
+     "trap": "English has no preposition",
+     "en": "We left the house at seven.",
+     "en_clip": "clips/17098fdd8cd6fc13.mp3",
+     "es": "Salimos de casa a las siete.",
+     "clip": "clips/f44a9e5b18f38b1b.mp3",
+     "parts": [
+      [
+       "Salimos",
+       "v"
+      ],
+      [
+       "de",
+       "p"
+      ],
+      [
+       "casa a las siete.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "cambiar de",
+     "meaning": "to change (your mind, clothes...)",
+     "trap": "English has no preposition",
+     "en": "I changed my mind.",
+     "en_clip": "clips/e888dac17fda65d4.mp3",
+     "es": "Cambié de opinión.",
+     "clip": "clips/631a7d1c3f44ce76.mp3",
+     "parts": [
+      [
+       "Cambié",
+       "v"
+      ],
+      [
+       "de",
+       "p"
+      ],
+      [
+       "opinión.",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a",
+   "title": "a",
+   "note": "Where English says in, like, or nothing",
+   "items": [
+    {
+     "verb": "llegar a",
+     "meaning": "to arrive in, at",
+     "trap": "not en",
+     "en": "We arrived in Madrid at night.",
+     "en_clip": "clips/e5c11dadfaf0c738.mp3",
+     "es": "Llegamos a Madrid de noche.",
+     "clip": "clips/ea63e09798c8b9ef.mp3",
+     "parts": [
+      [
+       "Llegamos",
+       "v"
+      ],
+      [
+       "a",
+       "p"
+      ],
+      [
+       "Madrid de noche.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "asistir a",
+     "meaning": "to attend",
+     "trap": "English has no preposition",
+     "en": "I attended the meeting.",
+     "en_clip": "clips/a607b5c1233cfa2a.mp3",
+     "es": "Asistí a la reunión.",
+     "clip": "clips/2abe606e0da12a44.mp3",
+     "parts": [
+      [
+       "Asistí",
+       "v"
+      ],
+      [
+       "a",
+       "p"
+      ],
+      [
+       "la reunión.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "parecerse a",
+     "meaning": "to look like",
+     "trap": "not como",
+     "en": "You look like your mother.",
+     "en_clip": "clips/f3ad305ac611429a.mp3",
+     "es": "Te pareces a tu madre.",
+     "clip": "clips/b65a1dfa7e7ab482.mp3",
+     "parts": [
+      [
+       "Te",
+       ""
+      ],
+      [
+       "pareces",
+       "v"
+      ],
+      [
+       "a",
+       "p"
+      ],
+      [
+       "tu madre.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "oler a",
+     "meaning": "to smell like",
+     "trap": "not como",
+     "en": "The kitchen smells like coffee.",
+     "en_clip": "clips/42de96c3b820c287.mp3",
+     "es": "La cocina huele a café.",
+     "clip": "clips/6158ee36798f99be.mp3",
+     "parts": [
+      [
+       "La cocina",
+       ""
+      ],
+      [
+       "huele",
+       "v"
+      ],
+      [
+       "a",
+       "p"
+      ],
+      [
+       "café.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "saber a",
+     "meaning": "to taste like",
+     "trap": "not como",
+     "en": "This tastes like chicken.",
+     "en_clip": "clips/32120bda9a44b69e.mp3",
+     "es": "Esto sabe a pollo.",
+     "clip": "clips/4af6a53f13246674.mp3",
+     "parts": [
+      [
+       "Esto",
+       ""
+      ],
+      [
+       "sabe",
+       "v"
+      ],
+      [
+       "a",
+       "p"
+      ],
+      [
+       "pollo.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "jugar a",
+     "meaning": "to play (a game, a sport)",
+     "trap": "English has no preposition (Latin America often drops it too)",
+     "en": "The kids play soccer.",
+     "en_clip": "clips/ebef10e8ed63a5a3.mp3",
+     "es": "Los niños juegan al fútbol.",
+     "clip": "clips/3855976f80e27004.mp3",
+     "parts": [
+      [
+       "Los niños",
+       ""
+      ],
+      [
+       "juegan",
+       "v"
+      ],
+      [
+       "al",
+       "p"
+      ],
+      [
+       "fútbol.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "acercarse a",
+     "meaning": "to approach",
+     "trap": "English has no preposition",
+     "en": "The dog approached the door.",
+     "en_clip": "clips/953549a77132a3ed.mp3",
+     "es": "El perro se acercó a la puerta.",
+     "clip": "clips/26d033a82b585170.mp3",
+     "parts": [
+      [
+       "El perro se",
+       ""
+      ],
+      [
+       "acercó",
+       "v"
+      ],
+      [
+       "a",
+       "p"
+      ],
+      [
+       "la puerta.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "acostumbrarse a",
+     "meaning": "to get used to",
+     "trap": "",
+     "en": "I got used to the cold.",
+     "en_clip": "clips/d1ef5427aea017d6.mp3",
+     "es": "Me acostumbré al frío.",
+     "clip": "clips/1abbf8a6b59b8fed.mp3",
+     "parts": [
+      [
+       "Me",
+       ""
+      ],
+      [
+       "acostumbré",
+       "v"
+      ],
+      [
+       "al",
+       "p"
+      ],
+      [
+       "frío.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "negarse a",
+     "meaning": "to refuse to",
+     "trap": "",
+     "en": "He refused to pay.",
+     "en_clip": "clips/e136bb6da4a5b6fc.mp3",
+     "es": "Se negó a pagar.",
+     "clip": "clips/abacd3253688d784.mp3",
+     "parts": [
+      [
+       "Se",
+       ""
+      ],
+      [
+       "negó",
+       "v"
+      ],
+      [
+       "a",
+       "p"
+      ],
+      [
+       "pagar.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "atreverse a",
+     "meaning": "to dare to",
+     "trap": "",
+     "en": "I don't dare to jump.",
+     "en_clip": "clips/5e3be5ba392f0a8e.mp3",
+     "es": "No me atrevo a saltar.",
+     "clip": "clips/0dd7b0001ccec22f.mp3",
+     "parts": [
+      [
+       "No me",
+       ""
+      ],
+      [
+       "atrevo",
+       "v"
+      ],
+      [
+       "a",
+       "p"
+      ],
+      [
+       "saltar.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "renunciar a",
+     "meaning": "to quit, to give up",
+     "trap": "English has no preposition",
+     "en": "She quit her job.",
+     "en_clip": "clips/876e317dfd6bb972.mp3",
+     "es": "Renunció a su trabajo.",
+     "clip": "clips/4509251352692835.mp3",
+     "parts": [
+      [
+       "Renunció",
+       "v"
+      ],
+      [
+       "a",
+       "p"
+      ],
+      [
+       "su trabajo.",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "con",
+   "title": "con",
+   "note": "Where English says about, on, into, at, or nothing",
+   "items": [
+    {
+     "verb": "soñar con",
+     "meaning": "to dream about",
+     "trap": "not de",
+     "en": "Last night I dreamed about my grandmother.",
+     "en_clip": "clips/53549f4b2b230cd7.mp3",
+     "es": "Anoche soñé con mi abuela.",
+     "clip": "clips/dafd7fde4545afb9.mp3",
+     "parts": [
+      [
+       "Anoche",
+       ""
+      ],
+      [
+       "soñé",
+       "v"
+      ],
+      [
+       "con",
+       "p"
+      ],
+      [
+       "mi abuela.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "casarse con",
+     "meaning": "to marry",
+     "trap": "English has no preposition",
+     "en": "She married a doctor.",
+     "en_clip": "clips/4ffd0cc0e8c5dab4.mp3",
+     "es": "Se casó con un médico.",
+     "clip": "clips/462604fc12767a1f.mp3",
+     "parts": [
+      [
+       "Se",
+       ""
+      ],
+      [
+       "casó",
+       "v"
+      ],
+      [
+       "con",
+       "p"
+      ],
+      [
+       "un médico.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "contar con",
+     "meaning": "to count on",
+     "trap": "not en",
+     "en": "You can count on us.",
+     "en_clip": "clips/cda19fdf90444980.mp3",
+     "es": "Puedes contar con nosotros.",
+     "clip": "clips/9112c996784d1187.mp3",
+     "parts": [
+      [
+       "Puedes",
+       ""
+      ],
+      [
+       "contar",
+       "v"
+      ],
+      [
+       "con",
+       "p"
+      ],
+      [
+       "nosotros.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "encontrarse con",
+     "meaning": "to run into",
+     "trap": "",
+     "en": "I ran into Ana at the market.",
+     "en_clip": "clips/f24a35f7d53071c0.mp3",
+     "es": "Me encontré con Ana en el mercado.",
+     "clip": "clips/6e278e2330731d96.mp3",
+     "parts": [
+      [
+       "Me",
+       ""
+      ],
+      [
+       "encontré",
+       "v"
+      ],
+      [
+       "con",
+       "p"
+      ],
+      [
+       "Ana en el mercado.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "chocar con",
+     "meaning": "to crash into",
+     "trap": "not en",
+     "en": "The car crashed into a tree.",
+     "en_clip": "clips/2932eea0d12d1ff6.mp3",
+     "es": "El coche chocó con un árbol.",
+     "clip": "clips/c7b50e62f999eaff.mp3",
+     "parts": [
+      [
+       "El coche",
+       ""
+      ],
+      [
+       "chocó",
+       "v"
+      ],
+      [
+       "con",
+       "p"
+      ],
+      [
+       "un árbol.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "quedarse con",
+     "meaning": "to keep",
+     "trap": "English has no preposition",
+     "en": "Keep the change.",
+     "en_clip": "clips/774d74594867770c.mp3",
+     "es": "Quédate con el cambio.",
+     "clip": "clips/2764517f7d9f5b4b.mp3",
+     "parts": [
+      [
+       "Quédate",
+       "v"
+      ],
+      [
+       "con",
+       "p"
+      ],
+      [
+       "el cambio.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "enojarse con",
+     "meaning": "to get angry at",
+     "trap": "not a",
+     "en": "My boss got angry at us.",
+     "en_clip": "clips/c87e404768d06f13.mp3",
+     "es": "Mi jefe se enojó con nosotros.",
+     "clip": "clips/d603abcb05f5e9a6.mp3",
+     "parts": [
+      [
+       "Mi jefe se",
+       ""
+      ],
+      [
+       "enojó",
+       "v"
+      ],
+      [
+       "con",
+       "p"
+      ],
+      [
+       "nosotros.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "conformarse con",
+     "meaning": "to settle for",
+     "trap": "not por",
+     "en": "I'll settle for a coffee.",
+     "en_clip": "clips/65c739745e5d5067.mp3",
+     "es": "Me conformo con un café.",
+     "clip": "clips/f68a04fb313907a6.mp3",
+     "parts": [
+      [
+       "Me",
+       ""
+      ],
+      [
+       "conformo",
+       "v"
+      ],
+      [
+       "con",
+       "p"
+      ],
+      [
+       "un café.",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "por",
+   "title": "por",
+   "note": "Where English says about or in",
+   "items": [
+    {
+     "verb": "preocuparse por",
+     "meaning": "to worry about",
+     "trap": "not sobre",
+     "en": "Don't worry about me.",
+     "en_clip": "clips/55eee795bfbcc9ca.mp3",
+     "es": "No te preocupes por mí.",
+     "clip": "clips/e0a75240141bdd98.mp3",
+     "parts": [
+      [
+       "No te",
+       ""
+      ],
+      [
+       "preocupes",
+       "v"
+      ],
+      [
+       "por",
+       "p"
+      ],
+      [
+       "mí.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "preguntar por",
+     "meaning": "to ask about (someone)",
+     "trap": "not sobre",
+     "en": "Your father asked about you.",
+     "en_clip": "clips/ddb16db77aa49d30.mp3",
+     "es": "Tu padre preguntó por ti.",
+     "clip": "clips/f7f25d9a4fbf1b8c.mp3",
+     "parts": [
+      [
+       "Tu padre",
+       ""
+      ],
+      [
+       "preguntó",
+       "v"
+      ],
+      [
+       "por",
+       "p"
+      ],
+      [
+       "ti.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "interesarse por",
+     "meaning": "to be interested in",
+     "trap": "not en",
+     "en": "He's interested in history.",
+     "en_clip": "clips/6391fe5c18e923ae.mp3",
+     "es": "Se interesa por la historia.",
+     "clip": "clips/a26487d54d67addb.mp3",
+     "parts": [
+      [
+       "Se",
+       ""
+      ],
+      [
+       "interesa",
+       "v"
+      ],
+      [
+       "por",
+       "p"
+      ],
+      [
+       "la historia.",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "none",
+   "title": "no preposition",
+   "note": "English has one, Spanish doesn't",
+   "items": [
+    {
+     "verb": "buscar",
+     "meaning": "to look for",
+     "trap": "not buscar por",
+     "en": "I'm looking for my keys.",
+     "en_clip": "clips/79f7d0ea610d913d.mp3",
+     "es": "Busco mis llaves.",
+     "clip": "clips/79b530e21d9ccf1b.mp3",
+     "parts": [
+      [
+       "Busco",
+       "v"
+      ],
+      [
+       "mis llaves.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "esperar",
+     "meaning": "to wait for",
+     "trap": "not esperar por",
+     "en": "We're waiting for the bus.",
+     "en_clip": "clips/ad2fca0b9060a664.mp3",
+     "es": "Esperamos el autobús.",
+     "clip": "clips/a7aa0a566454b6c0.mp3",
+     "parts": [
+      [
+       "Esperamos",
+       "v"
+      ],
+      [
+       "el autobús.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "pedir",
+     "meaning": "to ask for",
+     "trap": "not pedir por",
+     "en": "I asked for the check.",
+     "en_clip": "clips/a134e0a09e1326d5.mp3",
+     "es": "Pedí la cuenta.",
+     "clip": "clips/72cb7229d51d64fa.mp3",
+     "parts": [
+      [
+       "Pedí",
+       "v"
+      ],
+      [
+       "la cuenta.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "escuchar",
+     "meaning": "to listen to",
+     "trap": "no a, unless it's a person",
+     "en": "I listen to music every day.",
+     "en_clip": "clips/e00c3933ddf451d3.mp3",
+     "es": "Escucho música todos los días.",
+     "clip": "clips/d76e3f06767977ca.mp3",
+     "parts": [
+      [
+       "Escucho",
+       "v"
+      ],
+      [
+       "música todos los días.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "mirar",
+     "meaning": "to look at",
+     "trap": "no a, unless it's a person",
+     "en": "Look at the sky.",
+     "en_clip": "clips/3e8eab524923f759.mp3",
+     "es": "Mira el cielo.",
+     "clip": "clips/554ef41b7c9a1475.mp3",
+     "parts": [
+      [
+       "Mira",
+       "v"
+      ],
+      [
+       "el cielo.",
+       ""
+      ]
+     ]
+    },
+    {
+     "verb": "pagar",
+     "meaning": "to pay for",
+     "trap": "not pagar por (usually)",
+     "en": "Who paid for dinner?",
+     "en_clip": "clips/9bb5e19317b295d3.mp3",
+     "es": "¿Quién pagó la cena?",
+     "clip": "clips/a4b101d9869c1d54.mp3",
+     "parts": [
+      [
+       "¿Quién",
+       ""
+      ],
+      [
+       "pagó",
+       "v"
+      ],
+      [
+       "la cena?",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -463,11 +463,13 @@ code { font-size: 14px; }
 .home-card.c-verbs { --tint: #b45309; --tint-bg: #fef3c7; }
 .home-card.c-pron { --tint: #1d4ed8; --tint-bg: #dbeafe; }
 .home-card.c-words { --tint: #9d174d; --tint-bg: #fce7f3; }
+.home-card.c-preps { --tint: #6d28d9; --tint-bg: #ede9fe; }
 @media (prefers-color-scheme: dark) {
   .home-card { --tint: #4ade80; --tint-bg: #14301f; }
   .home-card.c-verbs { --tint: #fbbf24; --tint-bg: #3a2a0c; }
   .home-card.c-pron { --tint: #93c5fd; --tint-bg: #172a4a; }
   .home-card.c-words { --tint: #f9a8d4; --tint-bg: #3d1a2c; }
+  .home-card.c-preps { --tint: #c4b5fd; --tint-bg: #2a1f4a; }
 }
 .home-icon {
   flex: none; display: grid; place-items: center;
@@ -720,3 +722,23 @@ code { font-size: 14px; }
 #mc-dialog .offline-note { margin: 8px 18px 0; }
 #mc-dialog h3:focus { outline: none; }
 #mc-dialog-list[hidden] { display: none; }
+
+/* Verbs + prepositions (preps.js) */
+#preps-view { gap: 14px; }
+.preps-jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.preps-jump a { padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: inherit; text-decoration: none; font-size: 15px; font-weight: 600; }
+.preps-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.preps-all { width: auto; display: flex; align-items: center; gap: 6px; padding: 10px 18px; }
+.preps-all svg { width: 20px; height: 20px; fill: currentColor; }
+.preps-all .i-stop, .preps-all.on .i-play { display: none; }
+.preps-all.on .i-stop { display: block; }
+.preps-group { scroll-margin-top: 12px; }
+.preps-group h3 { margin: 18px 0 0; font-size: 20px; color: var(--hl-p); }
+.preps-group h3 + p { margin: 0 0 6px; }
+.prep-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.prep-verb { font-size: 14px; font-weight: 700; }
+.prep-verb b { color: var(--hl-p); }
+.prep-mean { font-size: 14px; color: var(--muted); }
+.prep-trap { display: block; font-size: 13px; color: var(--muted); font-style: italic; margin-top: 3px; }
+.read-row.playing { background: var(--track); }
+#preps-view .player-title .sub { text-transform: none; }

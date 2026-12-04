@@ -754,8 +754,8 @@ function route() {
   const list = location.hash === "#/videos";
   const wm = location.hash.match(/^#\/words(?:\/(practice))?$/);
   const words = !!wm;
-  const dict = !!dm, mycol = !!mm;
-  const home = !playing && !settings && !verbs && !list && !words && !dict && !mycol;  // "", "#/" or anything unknown
+  const dict = !!dm, mycol = !!mm, preps = location.hash === "#/preps";
+  const home = !playing && !settings && !verbs && !list && !words && !dict && !mycol && !preps;  // "", "#/" or anything unknown
   $("home-view").hidden = !home;
   $("list-view").hidden = !list;
   $("auto-view").hidden = !settings;
@@ -764,6 +764,8 @@ function route() {
   if (!words) $("words-view").hidden = $("wordsp-view").hidden = true;
   $("dict-view").hidden = !dict;
   $("mycol-view").hidden = !mycol;
+  $("preps-view").hidden = !preps;
+  if (!preps) stopPreps();
   window.scrollTo(0, 0);
   if (!verbs) leaveVerbs();
   if (playing) { openPlayer(decodeURIComponent(m[1])); return; }
@@ -771,6 +773,7 @@ function route() {
   if (words) { showWords(wm[1]); return; }
   if (dict) { showDictVerb(decodeURIComponent(dm[1])); return; }
   if (mycol) { showMyCol(mm[1]); return; }
+  if (preps) { showPreps(); return; }
   if (pronouns) { $("verbs-back").href = "#/"; showPronouns(); return; }
   if (verbs) {
     $("verbs-back").href = vm[1] ? "#/verbs" : "#/";
@@ -785,6 +788,7 @@ initVerbs();
 initWords();
 initDict();
 initMyCols();
+initPreps();
 function wentOnline() {
   syncProgress();
   loadAuto();

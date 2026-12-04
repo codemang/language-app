@@ -260,9 +260,13 @@ def main():
                         continue
                     reg = regular(word, tid, i)
                     last = form.split()[-1]  # reflexive: "me levanto" -> compare "levanto"
-                    if tid in ("imp",) and reflexive:
-                        reg = None  # levántate: accent + clitic, not worth flagging
                     irr = int(bool(reg) and last != reg)
+                    if tid == "imp" and reflexive:
+                        # vístete: the pronoun is attached (and an accent added), so it's
+                        # irregular when the base verb's command is (viste)
+                        base = built.get(b.get("base") or word[:-2])
+                        bform, breg = (base["t"]["imp"][i], regular(word[:-2], tid, i)) if base else (None, None)
+                        irr = int(bool(bform and breg) and bform != breg)
                     if tid != "sfut" and irr:
                         irregular = True
                     row.append([form, irr])
