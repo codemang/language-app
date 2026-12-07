@@ -568,6 +568,33 @@ COLLECTIONS = [
 ]
 
 
+# Collections of verbs without audio drills: each verb opens its conjugation
+# page from the verb dictionary (dictionary.py). id, title, description, verbs.
+CONJUGATION_COLLECTIONS = [
+    ("basic1000", "Basic 1000", "The verbs from Real Fast Spanish's 1,000 most useful words",
+     (
+     "encontrar pasar practicar poner parecer quedar llevar dejar seguir sentir tratar mirar contar "
+     "empezar buscar existir entrar perder producir ocurrir recibir terminar permitir aparecer conseguir "
+     "comenzar servir sacar mantener resultar caer cambiar presentar crear abrir considerar oír acabar "
+     "convertir ganar formar traer partir morir aceptar realizar suponer comprender lograr explicar tocar "
+     "reconocer alcanzar nacer dirigir correr utilizar jugar cumplir ofrecer descubrir levantar intentar "
+     "usar decidir repetir valer mostrar ocupar mover continuar suceder fijar referir acercar dedicar "
+     "subir evitar interesar cerrar echar responder sufrir importar obtener observar indicar imaginar "
+     "soler acompañar detener desarrollar señalar elegir preparar proponer demostrar significar reunir "
+     "faltar desear enseñar construir vender matar representar desaparecer mandar andar asegurar crecer "
+     "surgir entregar colocar establecer guardar iniciar bajar notar meter actuar pretender acordar cortar "
+     "corresponder romper adquirir lanzar aprovechar apoyar negar avanzar resolver costar exigir aumentar "
+     "recoger abandonar imponer obligar aplicar disponer expresar provocar defender quitar conservar "
+     "depender marcar compartir consistir constituir cubrir funcionar caber atender insistir doler sentar "
+     "merecer incluir cruzar tender anunciar despertar comentar publicar cargar participar impedir salvar "
+     "escapar tirar preocupar prestar exponer separar regresar contemplar recorrer durar retirar "
+     "permanecer asistir organizar contener visitar informar enviar cuidar intervenir extender comprobar "
+     "tardar discutir temer enfrentar conducir firmar quejarse respetar sostener advertir bastar mencionar "
+     "plantear probar jurar llenar mejorar destacar emplear convenir admitir"
+     ).split()),
+]
+
+
 # ---------- for reading: each sentence's English, and which words are the
 # pronoun and the verb (the app colors them). Written from the yo English:
 # "I get up at seven." -> "She gets up at seven."
@@ -719,12 +746,24 @@ def imperative(verb, label, spk):
     return t
 
 
+def conjugation_collection(cid, title, desc, verbs):
+    """{..., "audio": false, "meanings": {verb: short English}}: the verbs that are in the dictionary."""
+    try:
+        meaning = {v: en for v, en, _ in json.loads((ROOT / "web" / "dict" / "index.json").read_text())["verbs"]}
+    except OSError:
+        sys.exit("web/dict/ is missing: run dictionary.py first")
+    verbs = [v for v in verbs if v in meaning]
+    return {"id": cid, "title": title, "desc": desc, "audio": False, "verbs": verbs,
+            "meanings": {v: meaning[v] for v in verbs}}
+
+
 def write_index():
     built = {f.stem for f in OUT.glob("*.json") if f.stem in VERBS}
     (OUT / "index.json").write_text(json.dumps({
         "verbs": [{"verb": k, "meaning": VERBS[k]["meaning"]} for k in VERBS if k in built],
         "collections": [{"id": cid, "title": title, "desc": desc, "verbs": [v for v in verbs if v in built]}
-                        for cid, title, desc, verbs in COLLECTIONS],
+                        for cid, title, desc, verbs in COLLECTIONS]
+        + [conjugation_collection(*c) for c in CONJUGATION_COLLECTIONS],
     }, ensure_ascii=False, indent=2))
     # Every verb in one file, so a session with many verbs is one request, not one each
     (OUT / "all.json").write_text(json.dumps(

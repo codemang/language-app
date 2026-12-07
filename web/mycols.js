@@ -298,7 +298,7 @@ function initMyCols() {
   window.addEventListener("hashchange", (e) => {
     if (!location.hash.startsWith("#/verbs/d/")) return;
     const from = new URL(e.oldURL).hash;
-    if (from.startsWith("#/verbs/m/")) mEl("dict-back").href = from;
+    if (/^#\/verbs\/[mc]\/[^/]+$/.test(from)) mEl("dict-back").href = from;  // back to the collection
     else if (!from.startsWith("#/verbs/d/")) mEl("dict-back").href = "#/verbs";
   });
 }

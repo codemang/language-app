@@ -110,18 +110,24 @@ function readIndex(idx) {
 }
 
 // Which parts of the screen show: "top" (collections), "col" (one collection),
-// "drill" (a session or the pronouns), "none" (still loading / error)
+// "conj" (a collection without audio: just its verbs), "drill" (a session or the
+// pronouns), "none" (still loading / error)
 function showParts(part) {
+  const conj = part === "conj";
+  if (conj) part = "col";
+  V.el("col-verbs").classList.toggle("conj", conj);
+  for (const id of ["col-all", "col-pick"]) V.el(id).hidden = conj;
   V.el("verbs-list").hidden = part !== "top";
   V.el("dict-search").hidden = part !== "top";
   showMyCols(part === "top");
   V.el("verbs-dl").hidden = part !== "col";
   V.el("col-page").hidden = part !== "col";
   V.el("verb-drill").hidden = part !== "drill";
-  V.el("verb-mode").hidden = part !== "col" && part !== "drill";
+  V.el("verb-mode").hidden = conj || (part !== "col" && part !== "drill");
   V.el("verbs-error").hidden = true;
   V.el("verbs-loading").hidden = true;
   renderVerbMode();
+  if (conj) V.el("verb-mode-help").hidden = V.el("verbs-dl").hidden = true;
 }
 
 async function loadIndex() {
@@ -177,6 +183,12 @@ async function showVerbs(arg) {
       li.className = "col-row";
       li.innerHTML = `<a href="#/verbs/c/${c.id}"><span class="t"></span><span class="d"></span></a><button type="button" class="row-dl"></button>`;
       li.querySelector(".t").textContent = c.title;
+      if (c.audio === false) {  // conjugations only: nothing to download
+        li.querySelector("button").remove();
+        li.querySelector(".d").textContent = `${count(c.verbs.length)} · conjugations`;
+        ul.append(li);
+        return;
+      }
       const btn = li.querySelector("button");
       btn.onclick = () => downloadCollection(c);
       listDl.push({ c, btn, detail: li.querySelector(".d") });
@@ -193,6 +205,22 @@ async function showVerbs(arg) {
     const c = collection(idx, colId);
     if (!c) { verbsError("That collection doesn't exist."); return; }
     V.el("verbs-heading").textContent = c.title;
+    if (c.audio === false) {  // conjugations only: the verb list, each opening its dictionary page
+      if (session) { location.replace(`#/verbs/c/${c.id}`); return; }
+      showParts("conj");
+      V.el("verbs-sub").textContent = c.desc || "";
+      const ul = V.el("col-verbs");
+      ul.innerHTML = "";
+      for (const v of c.verbs) {
+        const li = document.createElement("li");
+        li.innerHTML = `<a><span class="t" lang="es"></span><span class="d"></span></a>`;
+        li.querySelector("a").href = `#/verbs/d/${encodeURIComponent(v)}`;
+        li.querySelector(".t").textContent = v;
+        li.querySelector(".d").textContent = (c.meanings && c.meanings[v]) || "";
+        ul.append(li);
+      }
+      return;
+    }
     if (!session) {  // the collection page
       V.el("verbs-sub").textContent = c.desc || "";
       V.el("col-all").href = `#/verbs/c/${c.id}/all`;

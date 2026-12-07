@@ -742,3 +742,6 @@ code { font-size: 14px; }
 .prep-trap { display: block; font-size: 13px; color: var(--muted); font-style: italic; margin-top: 3px; }
 .read-row.playing { background: var(--track); }
 #preps-view .player-title .sub { text-transform: none; }
+.col-btn[hidden] { display: none; }
+.col-verbs.conj .t { flex: none; font-weight: 600; }
+.col-verbs.conj .d { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: normal; }
