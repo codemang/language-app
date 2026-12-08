@@ -2,235 +2,293 @@
   "verbs": [
     {
       "verb": "ser",
-      "meaning": "to be (who or what)"
+      "meaning": "to be (who or what)",
+      "irr": true
     },
     {
       "verb": "estar",
-      "meaning": "to be (where or how)"
+      "meaning": "to be (where or how)",
+      "irr": true
     },
     {
       "verb": "tener",
-      "meaning": "to have"
+      "meaning": "to have",
+      "irr": true
     },
     {
       "verb": "hacer",
-      "meaning": "to do, to make"
+      "meaning": "to do, to make",
+      "irr": true
     },
     {
       "verb": "ir",
-      "meaning": "to go"
+      "meaning": "to go",
+      "irr": true
     },
     {
       "verb": "poder",
-      "meaning": "can, to be able to"
+      "meaning": "can, to be able to",
+      "irr": true
     },
     {
       "verb": "decir",
-      "meaning": "to say, to tell"
+      "meaning": "to say, to tell",
+      "irr": true
     },
     {
       "verb": "querer",
-      "meaning": "to want"
+      "meaning": "to want",
+      "irr": true
     },
     {
       "verb": "haber",
-      "meaning": "to have (done something)"
+      "meaning": "to have (done something)",
+      "irr": true
     },
     {
       "verb": "saber",
-      "meaning": "to know (facts)"
+      "meaning": "to know (facts)",
+      "irr": true
     },
     {
       "verb": "ver",
-      "meaning": "to see, to watch"
+      "meaning": "to see, to watch",
+      "irr": true
     },
     {
       "verb": "dar",
-      "meaning": "to give"
+      "meaning": "to give",
+      "irr": true
     },
     {
       "verb": "venir",
-      "meaning": "to come"
+      "meaning": "to come",
+      "irr": true
     },
     {
       "verb": "hablar",
-      "meaning": "to speak"
+      "meaning": "to speak",
+      "irr": false
     },
     {
       "verb": "comer",
-      "meaning": "to eat"
+      "meaning": "to eat",
+      "irr": false
     },
     {
       "verb": "vivir",
-      "meaning": "to live"
+      "meaning": "to live",
+      "irr": false
     },
     {
       "verb": "gustar",
-      "meaning": "to like (to be pleasing)"
+      "meaning": "to like (to be pleasing)",
+      "irr": false
     },
     {
       "verb": "necesitar",
-      "meaning": "to need"
+      "meaning": "to need",
+      "irr": false
     },
     {
       "verb": "conocer",
-      "meaning": "to know (people, places)"
+      "meaning": "to know (people, places)",
+      "irr": true
     },
     {
       "verb": "pensar",
-      "meaning": "to think"
+      "meaning": "to think",
+      "irr": true
     },
     {
       "verb": "despertarse",
-      "meaning": "to wake up"
+      "meaning": "to wake up",
+      "irr": true
     },
     {
       "verb": "levantarse",
-      "meaning": "to get up"
+      "meaning": "to get up",
+      "irr": false
     },
     {
       "verb": "ducharse",
-      "meaning": "to shower"
+      "meaning": "to shower",
+      "irr": false
     },
     {
       "verb": "vestirse",
-      "meaning": "to get dressed"
+      "meaning": "to get dressed",
+      "irr": true
     },
     {
       "verb": "desayunar",
-      "meaning": "to have breakfast"
+      "meaning": "to have breakfast",
+      "irr": false
     },
     {
       "verb": "volver",
-      "meaning": "to come back, to return"
+      "meaning": "to come back, to return",
+      "irr": true
     },
     {
       "verb": "acostarse",
-      "meaning": "to go to bed"
+      "meaning": "to go to bed",
+      "irr": true
     },
     {
       "verb": "beber",
-      "meaning": "to drink"
+      "meaning": "to drink",
+      "irr": false
     },
     {
       "verb": "cocinar",
-      "meaning": "to cook"
+      "meaning": "to cook",
+      "irr": false
     },
     {
       "verb": "pedir",
-      "meaning": "to ask for, to order"
+      "meaning": "to ask for, to order",
+      "irr": true
     },
     {
       "verb": "pagar",
-      "meaning": "to pay"
+      "meaning": "to pay",
+      "irr": true
     },
     {
       "verb": "tomar",
-      "meaning": "to take, to have (a drink)"
+      "meaning": "to take, to have (a drink)",
+      "irr": false
     },
     {
       "verb": "cenar",
-      "meaning": "to have dinner"
+      "meaning": "to have dinner",
+      "irr": false
     },
     {
       "verb": "llegar",
-      "meaning": "to arrive"
+      "meaning": "to arrive",
+      "irr": true
     },
     {
       "verb": "salir",
-      "meaning": "to leave, to go out"
+      "meaning": "to leave, to go out",
+      "irr": true
     },
     {
       "verb": "viajar",
-      "meaning": "to travel"
+      "meaning": "to travel",
+      "irr": false
     },
     {
       "verb": "caminar",
-      "meaning": "to walk"
+      "meaning": "to walk",
+      "irr": false
     },
     {
       "verb": "preguntar",
-      "meaning": "to ask"
+      "meaning": "to ask",
+      "irr": false
     },
     {
       "verb": "contestar",
-      "meaning": "to answer"
+      "meaning": "to answer",
+      "irr": false
     },
     {
       "verb": "llamar",
-      "meaning": "to call"
+      "meaning": "to call",
+      "irr": false
     },
     {
       "verb": "escribir",
-      "meaning": "to write"
+      "meaning": "to write",
+      "irr": true
     },
     {
       "verb": "leer",
-      "meaning": "to read"
+      "meaning": "to read",
+      "irr": true
     },
     {
       "verb": "escuchar",
-      "meaning": "to listen to"
+      "meaning": "to listen to",
+      "irr": false
     },
     {
       "verb": "preferir",
-      "meaning": "to prefer"
+      "meaning": "to prefer",
+      "irr": true
     },
     {
       "verb": "esperar",
-      "meaning": "to wait (for), to hope"
+      "meaning": "to wait (for), to hope",
+      "irr": false
     },
     {
       "verb": "encantar",
-      "meaning": "to love (a thing)"
+      "meaning": "to love (a thing)",
+      "irr": false
     },
     {
       "verb": "deber",
-      "meaning": "should, to owe"
+      "meaning": "should, to owe",
+      "irr": false
     },
     {
       "verb": "creer",
-      "meaning": "to believe"
+      "meaning": "to believe",
+      "irr": true
     },
     {
       "verb": "entender",
-      "meaning": "to understand"
+      "meaning": "to understand",
+      "irr": true
     },
     {
       "verb": "recordar",
-      "meaning": "to remember"
+      "meaning": "to remember",
+      "irr": true
     },
     {
       "verb": "aprender",
-      "meaning": "to learn"
+      "meaning": "to learn",
+      "irr": false
     },
     {
       "verb": "olvidar",
-      "meaning": "to forget"
+      "meaning": "to forget",
+      "irr": false
     },
     {
       "verb": "trabajar",
-      "meaning": "to work"
+      "meaning": "to work",
+      "irr": false
     },
     {
       "verb": "estudiar",
-      "meaning": "to study"
+      "meaning": "to study",
+      "irr": false
     },
     {
       "verb": "dormir",
-      "meaning": "to sleep"
+      "meaning": "to sleep",
+      "irr": true
     },
     {
       "verb": "limpiar",
-      "meaning": "to clean"
+      "meaning": "to clean",
+      "irr": false
     },
     {
       "verb": "comprar",
-      "meaning": "to buy"
+      "meaning": "to buy",
+      "irr": false
     },
     {
       "verb": "ayudar",
-      "meaning": "to help"
+      "meaning": "to help",
+      "irr": false
     }
   ],
   "collections": [
@@ -786,7 +844,116 @@
         "emplear": "to hire, to employ (to give someone a job); to use (employ, apply)",
         "convenir": "to agree, agree on, agree upon; to be convenient, suit; to admit",
         "admitir": "to accept, to admit, to agree to, to concede; to admit, to let in; to permit, to allow"
-      }
+      },
+      "irr": [
+        "encontrar",
+        "practicar",
+        "poner",
+        "parecer",
+        "seguir",
+        "sentir",
+        "contar",
+        "empezar",
+        "buscar",
+        "perder",
+        "producir",
+        "aparecer",
+        "conseguir",
+        "comenzar",
+        "servir",
+        "sacar",
+        "mantener",
+        "caer",
+        "abrir",
+        "oír",
+        "convertir",
+        "traer",
+        "morir",
+        "realizar",
+        "suponer",
+        "explicar",
+        "tocar",
+        "reconocer",
+        "alcanzar",
+        "nacer",
+        "dirigir",
+        "utilizar",
+        "jugar",
+        "ofrecer",
+        "descubrir",
+        "repetir",
+        "valer",
+        "mostrar",
+        "mover",
+        "continuar",
+        "referir",
+        "acercar",
+        "dedicar",
+        "cerrar",
+        "obtener",
+        "indicar",
+        "soler",
+        "detener",
+        "elegir",
+        "proponer",
+        "demostrar",
+        "significar",
+        "reunir",
+        "construir",
+        "desaparecer",
+        "andar",
+        "crecer",
+        "surgir",
+        "entregar",
+        "colocar",
+        "establecer",
+        "actuar",
+        "acordar",
+        "romper",
+        "adquirir",
+        "lanzar",
+        "negar",
+        "avanzar",
+        "resolver",
+        "costar",
+        "exigir",
+        "recoger",
+        "imponer",
+        "obligar",
+        "aplicar",
+        "disponer",
+        "provocar",
+        "defender",
+        "marcar",
+        "constituir",
+        "cubrir",
+        "caber",
+        "atender",
+        "doler",
+        "sentar",
+        "merecer",
+        "incluir",
+        "cruzar",
+        "tender",
+        "despertar",
+        "publicar",
+        "cargar",
+        "impedir",
+        "exponer",
+        "permanecer",
+        "organizar",
+        "contener",
+        "enviar",
+        "intervenir",
+        "extender",
+        "comprobar",
+        "conducir",
+        "sostener",
+        "advertir",
+        "probar",
+        "destacar",
+        "convenir"
+      ]
     }
   ]
 }

@@ -140,6 +140,14 @@ function collection(idx, id) {
   return idx.collections.find((x) => x.id === id);
 }
 
+// A verb with any irregular form: its name in orange (the same orange as the
+// irregular forms on its dictionary page), plus a hidden word for screen readers.
+function markIrr(li, on) {
+  const t = li.querySelector(".t");
+  t.classList.toggle("irr", on);
+  if (on) { const s = document.createElement("span"); s.className = "sr-only"; s.textContent = " (irregular)"; t.append(s); }
+}
+
 const count = (n) => `${n} verb${n === 1 ? "" : "s"}`;
 
 function pickedVerbs(c) {
@@ -216,6 +224,7 @@ async function showVerbs(arg) {
         li.innerHTML = `<a><span class="t" lang="es"></span><span class="d"></span></a>`;
         li.querySelector("a").href = `#/verbs/d/${encodeURIComponent(v)}`;
         li.querySelector(".t").textContent = v;
+        markIrr(li, (c.irr || []).includes(v));
         li.querySelector(".d").textContent = (c.meanings && c.meanings[v]) || "";
         ul.append(li);
       }
@@ -231,11 +240,13 @@ async function showVerbs(arg) {
       const ul = V.el("col-verbs");
       ul.innerHTML = "";
       const meaning = new Map(idx.verbs.map((v) => [v.verb, v.meaning]));
+      const irr = new Set(idx.verbs.filter((v) => v.irr).map((v) => v.verb));
       for (const v of c.verbs) {
         const li = document.createElement("li");
         li.innerHTML = `<a><span class="t"></span><span class="d"></span></a>`;
         li.querySelector("a").href = `#/verbs/c/${c.id}/v/${encodeURIComponent(v)}`;
         li.querySelector(".t").textContent = v;
+        markIrr(li, irr.has(v));
         li.querySelector(".d").textContent = meaning.get(v) || "";
         ul.append(li);
       }
@@ -274,6 +285,7 @@ async function showVerbs(arg) {
 function openPicker(c, idx) {
   const dlg = V.el("pick-dialog"), ul = V.el("pick-list"), start = V.el("pick-start");
   const meaning = Object.fromEntries(idx.verbs.map((v) => [v.verb, v.meaning]));
+  const irr = new Set(idx.verbs.filter((v) => v.irr).map((v) => v.verb));
   const picked = new Set(pickedVerbs(c));
   ul.innerHTML = "";
   for (const v of c.verbs) {
@@ -282,6 +294,7 @@ function openPicker(c, idx) {
     li.querySelector("input").checked = picked.has(v);
     li.querySelector("input").value = v;
     li.querySelector(".t").textContent = v;
+    markIrr(li, irr.has(v));
     li.querySelector(".d").textContent = meaning[v] || "";
     ul.append(li);
   }

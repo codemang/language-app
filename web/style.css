@@ -745,3 +745,6 @@ code { font-size: 14px; }
 .col-btn[hidden] { display: none; }
 .col-verbs.conj .t { flex: none; font-weight: 600; }
 .col-verbs.conj .d { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: normal; }
+.irr-key { margin: 4px 0 -6px; }
+.dict-facts .v.irr { color: var(--hl-p); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

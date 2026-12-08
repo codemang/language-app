@@ -746,24 +746,30 @@ def imperative(verb, label, spk):
     return t
 
 
-def conjugation_collection(cid, title, desc, verbs):
-    """{..., "audio": false, "meanings": {verb: short English}}: the verbs that are in the dictionary."""
+def dict_index():
+    """{verb: (short English, irregular 0/1)} from the verb dictionary (dictionary.py)."""
     try:
-        meaning = {v: en for v, en, _ in json.loads((ROOT / "web" / "dict" / "index.json").read_text())["verbs"]}
+        return {v: (en, irr) for v, en, irr in json.loads((ROOT / "web" / "dict" / "index.json").read_text())["verbs"]}
     except OSError:
         sys.exit("web/dict/ is missing: run dictionary.py first")
-    verbs = [v for v in verbs if v in meaning]
+
+
+def conjugation_collection(cid, title, desc, verbs, dic):
+    """{..., "audio": false, "meanings": {verb: short English}, "irr": [irregular verbs]}:
+    the verbs that are in the dictionary."""
+    verbs = [v for v in verbs if v in dic]
     return {"id": cid, "title": title, "desc": desc, "audio": False, "verbs": verbs,
-            "meanings": {v: meaning[v] for v in verbs}}
+            "meanings": {v: dic[v][0] for v in verbs}, "irr": [v for v in verbs if dic[v][1]]}
 
 
 def write_index():
     built = {f.stem for f in OUT.glob("*.json") if f.stem in VERBS}
+    dic = dict_index()
     (OUT / "index.json").write_text(json.dumps({
-        "verbs": [{"verb": k, "meaning": VERBS[k]["meaning"]} for k in VERBS if k in built],
+        "verbs": [{"verb": k, "meaning": VERBS[k]["meaning"], "irr": bool(dic.get(k, ("", 0))[1])} for k in VERBS if k in built],
         "collections": [{"id": cid, "title": title, "desc": desc, "verbs": [v for v in verbs if v in built]}
                         for cid, title, desc, verbs in COLLECTIONS]
-        + [conjugation_collection(*c) for c in CONJUGATION_COLLECTIONS],
+        + [conjugation_collection(*c, dic) for c in CONJUGATION_COLLECTIONS],
     }, ensure_ascii=False, indent=2))
     # Every verb in one file, so a session with many verbs is one request, not one each
     (OUT / "all.json").write_text(json.dumps(

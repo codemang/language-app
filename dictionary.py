@@ -131,6 +131,17 @@ def regular(verb, tid, i):
     return None if e == "-" else base + e
 
 
+def nonfinite_irr(inf, ger, pp):
+    """(gerund irregular, participle irregular): durmiendo, escrito, dicho; leyendo too
+    (a spelling change, counted like llegué)."""
+    end = inf[-2:].replace("í", "i")
+    if end not in ("ar", "er", "ir"):
+        return False, False
+    stem = inf[:-2]
+    reg_ger, reg_pp = stem + ("ando" if end == "ar" else "iendo"), stem + ("ado" if end == "ar" else "ido")
+    return bool(ger) and ger != reg_ger, bool(pp) and pp != reg_pp
+
+
 def fold(s):
     return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
 
@@ -248,6 +259,11 @@ def main():
     for word, b in built.items():
         reflexive = word.endswith("se")
         tenses, irregular = [], False
+        # gerund and participle: irregular when not stem + ando/iendo, ado/ido
+        # (reflexive: the base verb's, levantándose -> levantando)
+        inf = word[:-2] if reflexive else word
+        ger_irr, pp_irr = nonfinite_irr(inf, (built.get(inf) or b)["ger"] if reflexive else b["ger"], b["pp"])
+        irregular = ger_irr or pp_irr
         simple = {tid: (mood, label) for tid, mood, label, _ in SIMPLE}
         compound = {tid: (mood, label, aux) for tid, mood, label, aux in COMPOUND}
         for tid in ORDER:
@@ -275,13 +291,17 @@ def main():
                 if not b["pp"]:
                     continue
                 pron = ["me", "te", "se", "nos", "os", "se"]
-                row = [[(f"{pron[i]} " if reflexive else "") + f"{haber['t'][aux][i]} {b['pp']}", 0] if haber["t"][aux][i] else None
+                row = [[(f"{pron[i]} " if reflexive else "") + f"{haber['t'][aux][i]} {b['pp']}", int(pp_irr)] if haber["t"][aux][i] else None
                        for i in range(6)]
             if any(row):
                 if tid == "impneg":
                     row = [[("no " + r[0]) if not r[0].startswith("no ") else r[0], r[1]] if r else None for r in row]
                 tenses.append({"id": tid, "mood": mood, "label": label, "forms": row})
-        out = {"verb": word, "en": b["en"], "ger": b["ger"], "pp": b["pp"], "irregular": irregular, "tenses": tenses}
+        out = {"verb": word, "en": b["en"], "ger": b["ger"], "pp": b["pp"], "irregular": bool(irregular), "tenses": tenses}
+        if ger_irr:
+            out["ger_irr"] = True
+        if pp_irr:
+            out["pp_irr"] = True
         if b.get("base"):
             out["base"] = b["base"]
         (OUT / "v" / f"{word}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))

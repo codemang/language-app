@@ -135,6 +135,7 @@ function renderMyCol(note) {
   mEl("mycol-title").textContent = c.title;
   mEl("mycol-sub").textContent = mcCount(c.verbs.length);
   const meaning = new Map((D.index || []).map((v) => [v.verb, v.en]));
+  const irr = new Set((D.index || []).filter((v) => v.irr).map((v) => v.verb));
   const ul = mEl("mycol-verbs");
   ul.innerHTML = "";
   for (const v of c.verbs) {
@@ -144,6 +145,7 @@ function renderMyCol(note) {
       + '<button type="button" class="row-dl" aria-label="Remove"><svg viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button>';
     li.querySelector("a").href = `#/verbs/d/${encodeURIComponent(v)}`;
     li.querySelector(".t").textContent = v;
+    markIrr(li, irr.has(v));
     li.querySelector(".d").textContent = meaning.get(v) || "";
     li.querySelector("button").setAttribute("aria-label", `Remove ${v}`);
     li.querySelector("button").onclick = () => mcChange(c.id, { remove: v });
@@ -176,6 +178,7 @@ function renderMcResults() {
     const a = li.querySelector("a");
     a.href = "#";
     li.querySelector(".t").textContent = v.verb;
+    markIrr(li, !!v.irr);
     li.querySelector(".d").textContent = v.en;
     li.querySelector(".mc-plus").textContent = has ? "Added" : "Add";
     if (has) li.className = "added";

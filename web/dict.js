@@ -62,6 +62,7 @@ function renderDictResults() {
     li.innerHTML = '<a><span class="t" lang="es"></span><span class="d"></span></a>';
     li.querySelector("a").href = `#/verbs/d/${encodeURIComponent(v.verb)}`;
     li.querySelector(".t").textContent = v.verb;
+    markIrr(li, !!v.irr);
     li.querySelector(".d").textContent = v.en;
     ul.append(li);
   }
@@ -128,15 +129,16 @@ async function showDictVerb(verb) {
 
   const facts = dEl("dict-facts");
   facts.innerHTML = "";
-  const fact = (label, value) => {
+  const fact = (label, value, irr) => {
     const s = document.createElement("span");
     s.innerHTML = '<span class="k"></span> <span class="v" lang="es"></span>';
     s.firstChild.textContent = label;
     s.lastChild.textContent = value;
+    if (irr) s.lastChild.classList.add("irr");
     facts.append(s);
   };
-  if (d.ger) fact("Gerund", d.ger);
-  if (d.pp) fact("Past participle", d.pp);
+  if (d.ger) fact("Gerund", d.ger, d.ger_irr);
+  if (d.pp) fact("Past participle", d.pp, d.pp_irr);
   if (d.irregular) { const s = document.createElement("span"); s.className = "dict-badge"; s.textContent = "Irregular"; facts.append(s); }
   if (d.base) {
     const s = document.createElement("span");
