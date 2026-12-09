@@ -474,6 +474,17 @@
     </div>
   </main>
 
+  <aside id="now-playing" class="now-playing" hidden aria-label="Last video">
+    <a>
+      <img alt="">
+      <span class="np-text"><span class="np-label">Continue</span><span class="np-title"></span><span class="np-time"></span></span>
+      <span class="np-bar"></span>
+    </a>
+    <button id="now-playing-close" class="np-close" type="button" aria-label="Hide">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/></svg>
+    </button>
+  </aside>
+
   <audio id="audio" preload="auto"></audio>
   <audio id="verb-audio" preload="auto"></audio>
   <dialog id="pick-dialog" class="pick">

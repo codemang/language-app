@@ -417,6 +417,36 @@ function renderList() {
   renderListDownloads();
 }
 
+// The last video played, as a small card in the bottom right of the list: tap to go back to it.
+function renderNowPlaying(show) {
+  const el = $("now-playing");
+  let id = null;
+  try { id = localStorage.getItem("lastVideo"); } catch {}
+  const v = show && id && videos.find((x) => x.id === id);
+  // Offline, only a downloaded video can play.
+  el.hidden = !v || (!isOnline() && !downloaded.has(v.id));
+  if (el.hidden) return;
+  const st = loadState(v.id);
+  el.querySelector("a").href = `#/play/${encodeURIComponent(v.id)}`;
+  el.querySelector(".np-title").textContent = v.title;
+  el.querySelector(".np-time").textContent = st.watched ? "Watched" : `${fmt((st.frac || 0) * v.duration)} / ${fmt(v.duration)}`;
+  const img = el.querySelector("img");
+  img.hidden = !v.thumbnail;
+  if (v.thumbnail) img.src = v.thumbnail;
+  el.querySelector(".np-bar").style.width = `${Math.round(100 * (st.watched ? 1 : st.frac || 0))}%`;
+}
+let autoplayId = null;  // the video to start playing as soon as it opens
+$("now-playing").querySelector("a").addEventListener("click", () => {
+  try { autoplayId = localStorage.getItem("lastVideo"); } catch {}
+  // iOS only lets audio start from a tap: start and stop it right here so the
+  // play() once the lesson has loaded (after this tap) is allowed.
+  if (audio.src) { audio.play().catch(() => {}); audio.pause(); }
+});
+$("now-playing-close").onclick = () => {
+  try { localStorage.removeItem("lastVideo"); } catch {}
+  renderNowPlaying(false);
+};
+
 // ---------- position mapping
 
 // Last sentence whose `key` range starts at or before t.
@@ -592,7 +622,9 @@ async function openPlayer(id, force = false, engine = null) {
   const saved = loadState(v.id);
   mode = saved.mode || "es";
   renderMode();
-  await loadAt(mode, saved.t || 0, false, true);
+  const play = autoplayId === v.id;  // opened from the "continue" card
+  autoplayId = null;
+  await loadAt(mode, saved.t || 0, play, true);
   updateMediaSession();
   render();
 }
@@ -800,7 +832,10 @@ function render() {
 
 audio.addEventListener("timeupdate", () => { render(); updatePositionState(); });
 audio.addEventListener("durationchange", render);
-audio.addEventListener("play", () => { $("play").classList.add("playing"); $("play").ariaLabel = "Pause"; });
+audio.addEventListener("play", () => {
+  $("play").classList.add("playing"); $("play").ariaLabel = "Pause";
+  if (video) try { localStorage.setItem("lastVideo", video.id); } catch {}  // for the "continue" card on the list
+});
 audio.addEventListener("pause", () => { $("play").classList.remove("playing"); $("play").ariaLabel = "Play"; saveState(true); });
 audio.addEventListener("ended", () => saveState(true));
 setInterval(() => { if (!audio.paused) saveState(); }, 5000);
@@ -858,6 +893,7 @@ function route() {
   $("mycol-view").hidden = !mycol;
   $("preps-view").hidden = !preps;
   if (!preps) stopPreps();
+  renderNowPlaying(list);
   window.scrollTo(0, 0);
   if (!verbs) leaveVerbs();
   if (playing) { openPlayer(decodeURIComponent(m[1])); return; }
