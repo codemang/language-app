@@ -14,6 +14,7 @@ const audio = $("audio");
 const SKIP = 5;
 const SPEEDS = [0.75, 0.9, 1, 1.25, 1.5];
 const WATCHED_AT = 0.9;  // a lesson counts as watched once you're 90% through it
+const STARTED_AT = 0.02; // ...and as started (progress bar shown) past 2%
 
 let videos = [];     // data/videos.json
 let video = null;    // video currently open in the player
@@ -295,22 +296,27 @@ function renderList() {
   ul.innerHTML = "";
   $("list-empty").hidden = videos.length > 0;
   const words = fold($("search").value).split(/\s+/).filter(Boolean);
-  const hideWatched = $("hide-watched").checked;
+  const watchedFilter = $("watched-filter").dataset.state;  // "", "hide" or "new"
   // Offline, only downloaded videos can play, so nothing else is listed.
   const offline = !isOnline();
-  const onlyDownloaded = offline || $("only-downloaded").checked;
+  // "" all, "only" downloaded, "not" not downloaded. Offline, only downloaded videos can play.
+  const dlFilter = offline ? "only" : $("downloaded-filter").dataset.state;
   $("offline-note").hidden = !offline;
   $("offline-note").textContent = netDown ? "Connection too weak to reach the server · showing downloaded videos only"
     : "You're offline · showing downloaded videos only";
-  $("only-downloaded").closest("label").hidden = offline;  // the note says it all
+  $("downloaded-filter").hidden = offline;  // the note says it all
   // "Already transcribed" = converted on the Pi (from api/auto). Offline it's moot:
   // only downloaded videos are listed, and those are transcribed by definition.
   const onlyTranscribed = !offline && $("only-transcribed").checked;
   $("only-transcribed").closest("label").hidden = offline;
   const transcribed = new Set(auto ? auto.converted : []);
   const shown = videos.filter((v) => {
-    if (hideWatched && loadState(v.id).watched) return false;
-    if (onlyDownloaded && !downloaded.has(v.id)) return false;
+    if (watchedFilter) {
+      const st = loadState(v.id);
+      if (st.watched) return false;
+      if (watchedFilter === "new" && st.frac > STARTED_AT) return false;  // started counts as watched here
+    }
+    if (dlFilter && downloaded.has(v.id) !== (dlFilter === "only")) return false;
     if (onlyTranscribed && !transcribed.has(v.id)) return false;
     const title = fold(v.title);
     return words.every((w) => title.includes(w));
@@ -318,7 +324,7 @@ function renderList() {
   $("list-nomatch").hidden = !videos.length || shown.length > 0;
   $("list-nomatch").textContent = offline && !downloaded.size
     ? "Nothing is downloaded on this device yet. When you're online, open a lesson and tap “Download for offline”."
-    : onlyDownloaded && !downloaded.size
+    : dlFilter === "only" && !downloaded.size
     ? "Nothing downloaded yet. Open a lesson and tap “Download for offline”."
     : onlyTranscribed && !auto
     ? "Loading which videos are transcribed…"
@@ -335,7 +341,7 @@ function renderList() {
           ${st.watched ? '<span class="badge watched">✓ Watched</span>' : ""}
           ${downloaded.has(v.id) ? '<span class="badge saved" title="Downloaded for offline">Offline</span>' : ""}
           <span class="badge">${fmt(v.duration)}</span>
-          ${!st.watched && st.frac > 0.02 ? `<div class="thumb-progress" style="width:${Math.round(st.frac * 100)}%"></div>` : ""}
+          ${!st.watched && st.frac > STARTED_AT ? `<div class="thumb-progress" style="width:${Math.round(st.frac * 100)}%"></div>` : ""}
         </div>
         <div class="card-body">
           <h3></h3>
@@ -667,14 +673,39 @@ seek.onchange = () => { audio.currentTime = +seek.value; seeking = false; };
 let searchTimer;
 $("search").oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(renderList, 150); };
 // List filters, remembered per device
-for (const [box, key] of [["hide-watched", "hideWatched"], ["only-downloaded", "onlyDownloaded"],
-                          ["only-transcribed", "onlyTranscribed"]]) {
+for (const [box, key] of [["only-transcribed", "onlyTranscribed"]]) {
   try { $(box).checked = !!localStorage.getItem(key); } catch {}
   $(box).onchange = () => {
     try { localStorage.setItem(key, $(box).checked ? "1" : ""); } catch {}
     renderList();
   };
 }
+
+// Three-way filter buttons: each tap moves to the next state, and back to the first.
+// states: [[state, label, mark in the box]]; the first is "" (no filtering).
+function triFilter(id, key, states, legacy) {
+  const b = $(id);
+  const set = (state) => {
+    const [, label, mark] = states.find(([s]) => s === state) || states[0];
+    b.dataset.state = state;
+    b.querySelector(".tri-label").textContent = label;
+    b.querySelector(".tri-box").textContent = mark;
+    b.setAttribute("aria-pressed", state ? "true" : "false");
+  };
+  try { set(localStorage.getItem(key) ?? legacy()); } catch { set(""); }
+  b.onclick = () => {
+    const i = states.findIndex(([s]) => s === b.dataset.state);
+    const next = states[(i + 1) % states.length][0];
+    set(next);
+    try { localStorage.setItem(key, next); } catch {}
+    renderList();
+  };
+}
+// hide: finished ones go (in-progress stay); new: only ones never started
+triFilter("watched-filter", "watchedFilter", [["", "Watched: all", ""], ["hide", "Hide watched", "✕"], ["new", "Only unwatched", "✕"]],
+          () => (localStorage.getItem("hideWatched") ? "hide" : ""));
+triFilter("downloaded-filter", "downloadedFilter", [["", "Downloaded: all", ""], ["only", "Only downloaded", "✓"], ["not", "Not downloaded", "✕"]],
+          () => (localStorage.getItem("onlyDownloaded") ? "only" : ""));
 
 document.addEventListener("keydown", (e) => {
   if ($("player-view").hidden || e.target.tagName === "INPUT") return;

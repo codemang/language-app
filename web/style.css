@@ -275,6 +275,13 @@ body::before {
 }
 .toggle { flex: none; display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
 .toggle input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.toggle.tri[hidden] { display: none; }
+.toggle.tri { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; }
+.tri-box { width: 16px; height: 16px; border: 1.5px solid currentColor; border-radius: 4px; display: grid; place-items: center;
+           font-size: 12px; font-weight: 700; line-height: 1; }
+.tri:not([data-state=""]) .tri-box { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.tri[data-state] .tri-label { color: inherit; }
+.tri:not([data-state=""]) { color: var(--text, inherit); }
 .badge.watched { right: auto; left: 8px; background: var(--accent); color: var(--accent-text); }
 .thumb-progress { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--accent); }
 
