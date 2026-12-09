@@ -93,6 +93,7 @@ const OFFLINE = "escucha-offline";
 const LESSON_FILES = ["lesson.json", "es.mp3", "mix.mp3"];
 const downloaded = new Set();  // video ids saved on this device
 let downloading = null;         // { id, pct } while a download runs
+const dlQueue = [];             // videos waiting to download (tapped in the list)
 
 const lessonUrl = (id, f) => new URL(`lessons/${encodeURIComponent(id)}/${f}`, location.href).href;
 
@@ -105,6 +106,15 @@ async function loadDownloaded() {
       if (m) downloaded.add(decodeURIComponent(m[1]));
     }
   } catch { /* storage blocked: downloads just aren't available */ }
+}
+
+// Download now, or after the one in progress (from the list you can tap several).
+function queueDownload(v) {
+  if (!("caches" in window) || downloaded.has(v.id) || dlQueue.some((q) => q.id === v.id)
+      || (downloading && downloading.id === v.id)) return;
+  dlQueue.push(v);
+  if (!downloading) downloadLesson(dlQueue.shift());
+  else renderDownload();
 }
 
 async function downloadLesson(v) {
@@ -144,10 +154,14 @@ async function downloadLesson(v) {
     downloaded.add(v.id);
     downloadNote("");
   } catch (e) {
-    downloadNote(/quota/i.test(String(e)) ? "Not enough space on this device." : "Download failed. Try again when online.");
+    const msg = /quota/i.test(String(e)) ? "Not enough space on this device." : "Download failed. Try again when online.";
+    downloadNote(msg);
+    listNote(`${msg} (${v.title})`);
+    if (/quota/i.test(String(e))) dlQueue.length = 0;  // the rest won't fit either
   } finally {
     downloading = null;
-    renderDownload();
+    if (dlQueue.length) downloadLesson(dlQueue.shift());
+    else renderDownload();
   }
 }
 
@@ -160,6 +174,7 @@ async function removeDownload(v) {
   downloaded.delete(v.id);
   downloadNote("");
   renderDownload();
+  if (!$("list-view").hidden && $("downloaded-filter").dataset.state) renderList();
 }
 
 function downloadNote(text) {
@@ -167,16 +182,58 @@ function downloadNote(text) {
   $("download-note").hidden = !text;
 }
 
+function listNote(text) {
+  $("list-dl-note").textContent = text;
+  $("list-dl-note").hidden = !text;
+}
+
 function renderDownload() {
+  renderListDownloads();
   if (!video) return;
   const btn = $("download"), label = $("download-label");
   const mine = downloading && downloading.id === video.id;
-  btn.disabled = !!downloading || !("caches" in window);
+  const waiting = dlQueue.some((q) => q.id === video.id);
+  btn.disabled = !!downloading || waiting || !("caches" in window);
   btn.classList.toggle("done", downloaded.has(video.id));
   label.textContent = mine ? `Downloading… ${downloading.pct}%`
+    : waiting ? "Waiting to download…"
     : downloaded.has(video.id) ? "On this device · Remove"
     : "Download for offline";
 }
+
+// The download button on each list card. Only converted (transcribed) videos have
+// lesson files to download; the rest get no button.
+// DL_ICON / DONE_ICON: verbs.js
+function renderListDownloads() {
+  const ready = new Set(auto ? auto.converted : []);
+  const can = "caches" in window && isOnline();
+  for (const li of document.querySelectorAll("#videos li")) {
+    const btn = li.querySelector(".card-dl"), id = li.dataset.id;
+    if (!btn) continue;
+    const mine = downloading && downloading.id === id, waiting = dlQueue.some((q) => q.id === id);
+    const state = downloaded.has(id) ? "done" : mine ? "busy" : waiting ? "wait" : can && ready.has(id) ? "get" : "";
+    btn.hidden = !state || (state === "done" && !isOnline());
+    if (btn.dataset.state !== state) {
+      btn.dataset.state = state;
+      btn.innerHTML = state === "done" ? DONE_ICON : state === "get" ? DL_ICON : '<span class="pct"></span>';
+      btn.setAttribute("aria-label", { done: "Downloaded. Remove from this device", get: "Download for offline",
+        busy: "Downloading", wait: "Waiting to download" }[state] || "");
+    }
+    if (state === "busy") btn.querySelector(".pct").textContent = `${downloading.pct}%`;
+    if (state === "wait") btn.querySelector(".pct").textContent = "…";
+    btn.style.setProperty("--pct", state === "busy" ? downloading.pct : 0);
+  }
+}
+
+$("videos").addEventListener("click", (e) => {
+  const btn = e.target.closest(".card-dl");
+  if (!btn) return;
+  e.preventDefault();
+  const v = videos.find((x) => x.id === btn.closest("li").dataset.id);
+  if (!v) return;
+  if (btn.dataset.state === "get") { listNote(""); queueDownload(v); }
+  else if (btn.dataset.state === "done") removeDownload(v);
+});
 
 $("download").onclick = () => {
   if (!video || !lesson) return;
@@ -267,6 +324,7 @@ function updateChips() {
     chip.textContent = text;
     chip.className = `chip ${cls}`;
   }
+  renderListDownloads();  // newly converted videos get a download button
 }
 
 $("auto-toggle").onclick = async () => {
@@ -323,9 +381,9 @@ function renderList() {
   });
   $("list-nomatch").hidden = !videos.length || shown.length > 0;
   $("list-nomatch").textContent = offline && !downloaded.size
-    ? "Nothing is downloaded on this device yet. When you're online, open a lesson and tap “Download for offline”."
+    ? "Nothing is downloaded on this device yet. When you're online, tap the download button on a video."
     : dlFilter === "only" && !downloaded.size
-    ? "Nothing downloaded yet. Open a lesson and tap “Download for offline”."
+    ? "Nothing downloaded yet. Tap the download button on a video to save it."
     : onlyTranscribed && !auto
     ? "Loading which videos are transcribed…"
     : onlyTranscribed && !transcribed.size
@@ -347,7 +405,8 @@ function renderList() {
           <h3></h3>
           <p class="sub"><span class="diff" title="Difficulty (0–100)">${v.difficulty}</span> ${v.level}<span class="chip" hidden></span></p>
         </div>
-      </a>`;
+      </a>
+      <button class="card-dl" type="button" hidden></button>`;
     if (v.thumbnail) li.querySelector("img").src = v.thumbnail;
     else li.querySelector("img").remove();  // grey placeholder
     li.querySelector("h3").textContent = v.title;
@@ -355,6 +414,7 @@ function renderList() {
     ul.append(li);
   }
   updateChips();
+  renderListDownloads();
 }
 
 // ---------- position mapping
