@@ -121,6 +121,10 @@ body::before {
 .controls text { font: 700 7px system-ui, sans-serif; fill: currentColor; }
 .controls .play { width: 80px; height: 80px; border: 0; background: var(--accent); color: var(--accent-text); }
 .controls .play svg { width: 38px; height: 38px; }
+/* "back to the beginning": off to the left so back / play / forward stay centered */
+#player-ui .controls { position: relative; gap: 20px; }
+.controls .restart { position: absolute; left: 0; width: 44px; height: 44px; }
+.controls .restart svg { width: 22px; height: 22px; }
 .play .i-pause, .play.playing .i-play { display: none; }
 .play.playing .i-pause { display: block; }
 

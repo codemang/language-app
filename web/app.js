@@ -718,6 +718,7 @@ function skip(d) {
 
 $("play").onclick = togglePlay;
 $("back").onclick = () => skip(-SKIP);
+$("restart").onclick = () => { if (lesson) audio.currentTime = 0; };
 $("fwd").onclick = () => skip(SKIP);
 $("mode-es").onclick = () => setMode("es");
 $("mode-mix").onclick = () => setMode("mix");
