@@ -157,7 +157,8 @@ function pickedVerbs(c) {
   return picked.length ? picked : c.verbs;
 }
 
-async function showVerbs(arg) {
+// refreshed: re-run after a newer verbs/index.json arrived (don't fetch it again)
+async function showVerbs(arg, refreshed = false) {
   const token = ++V.token;
   // c/<id>/v/<verb>: one verb, opened from its collection's list
   const m = arg && arg.match(/^c\/([^/]+)(?:\/(all|pick|v\/[^/]+))?$/);
@@ -173,14 +174,30 @@ async function showVerbs(arg) {
   } else if (m && !session) {
     showParts("col");
     V.el("verbs-back").href = "#/verbs";
+    // never show the last collection opened while this one loads
+    V.el("col-verbs").innerHTML = "";
+    V.el("col-all").textContent = "All verbs";
   } else {  // a session: say so while its verbs load
     showParts("none");
     V.el("verbs-loading").hidden = false;
   }
-  let idx;
-  try { idx = await loadIndex(); }
-  catch { if (token === V.token) verbsError("Couldn't load the verbs. Are you online?"); return; }
-  if (token !== V.token) return;
+  // Draw straight away from the index already loaded (if any), and fetch the
+  // latest in the background: if it changed, draw again.
+  let idx = V.index;
+  if (!idx || !refreshed) {
+    const before = idx && JSON.stringify(idx);
+    const fresh = loadIndex();
+    if (idx) {
+      fresh.then((i) => { if (token === V.token && JSON.stringify(i) !== before) showVerbs(arg, true); }).catch(() => {});
+    } else {
+      showParts(arg ? "none" : "top");
+      if (arg) V.el("verbs-loading").hidden = false;
+      try { idx = await fresh; }
+      catch { if (token === V.token) verbsError("Couldn't load the verbs. Are you online?"); return; }
+      if (token !== V.token) return;
+      if (m && !session) showParts("col");
+    }
+  }
 
   if (!arg) {
     const ul = V.el("verbs-list");
