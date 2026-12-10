@@ -57,6 +57,13 @@ COMPOUND = [
 ORDER = ["pres", "pret", "impf", "fut", "cond", "perf", "plup", "futp", "condp", "pretp",
          "spres", "simpf", "simpf2", "sfut", "sperf", "splup", "imp", "impneg"]
 SKIP_SENSE = {"obsolete", "archaic", "form-of", "alt-of", "misspelling"}
+# Meanings of the -se verb: Wiktionary tags them "reflexive" or "pronominal" (sentarse: to sit down)
+REFL_TAGS = {"reflexive", "pronominal"}
+# Niche meanings go after the everyday ones (so sentarse isn't "to leave a mark on the skin")
+NICHE_TAGS = {"colloquial", "vulgar", "slang", "rare", "uncommon", "dated", "figuratively", "idiomatic",
+              "derogatory", "humorous", "literary", "euphemistic", "offensive", "jargon", "poetic"}
+# A gloss can cover both: "(transitive) to put ..., (reflexive) to become, to get"
+INLINE_TAG = re.compile(r"\((transitive|intransitive|reflexive|pronominal|ditransitive)\)\s*")
 
 # Regular endings, to spot irregular forms
 REG = {
@@ -146,6 +153,15 @@ def fold(s):
     return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
 
 
+def split_gloss(g, refl):
+    """[(is -se meaning, text)] for a gloss; "(transitive) to put, (reflexive) to become" gives both."""
+    parts = INLINE_TAG.split(g)
+    if len(parts) < 3 or parts[0].strip():
+        return [(refl, g)]
+    return [(t in ("reflexive", "pronominal"), text.strip().rstrip(",;").strip())
+            for t, text in zip(parts[1::2], parts[2::2]) if text.strip()]
+
+
 def clean_gloss(g):
     g = re.sub(r"\s+", " ", g).strip()
     return g[:1].lower() + g[1:] if g[:2] != "I " else g
@@ -179,12 +195,19 @@ def main():
                 continue
             v = verbs.setdefault(word, {"en": [], "refl": [], "forms": None})
             for s in senses:
-                g = clean_gloss(s["glosses"][-1])
-                bucket = v["refl"] if "reflexive" in s.get("tags", []) else v["en"]
-                if g and g not in bucket:
-                    bucket.append(g)
+                tags = set(s.get("tags", []))
+                # regional (capitalized tags: Spain, Mexico...) or colloquial etc.: listed last
+                niche = bool(tags & NICHE_TAGS) or any(t[:1].isupper() for t in tags)
+                for refl, g in split_gloss(s["glosses"][-1], bool(tags & REFL_TAGS)):
+                    g = clean_gloss(g)
+                    bucket = v["refl"] if refl else v["en"]
+                    if g and g not in [x for _, x in bucket]:
+                        bucket.append((niche, g))
             if forms and v["forms"] is None:
                 v["forms"] = forms
+    for v in verbs.values():  # everyday meanings first, otherwise in Wiktionary's order
+        v["en"] = [g for _, g in sorted(v["en"], key=lambda x: x[0])]
+        v["refl"] = [g for _, g in sorted(v["refl"], key=lambda x: x[0])]
     print(f"{len(verbs)} verbs with meanings, {sum(1 for v in verbs.values() if v['forms'])} with tables", file=sys.stderr)
 
     built = {}
@@ -318,7 +341,14 @@ def main():
             score = own * 3 + score * 0.3
         # up to ~90 characters of meanings, cut between meanings (never mid-word)
         short = ""
-        for g in b["en"][:4]:
+        # the list drops notes in brackets, so more meanings fit ("to turn out, become, go (usually...)"),
+        # and then repeats ("to be (location); to be (temporary)")
+        pieces = []
+        for g in b["en"][:6]:
+            for piece in (re.sub(r"\s*\([^()]*\)", "", g).strip().rstrip(".") or g).split("; "):
+                if piece and piece not in pieces:
+                    pieces.append(piece)
+        for g in pieces:
             if short and len(short) + 2 + len(g) > 90:
                 break
             short = f"{short}; {g}" if short else g
