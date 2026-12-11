@@ -3,292 +3,2264 @@
     {
       "verb": "ser",
       "meaning": "to be (who or what)",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pret": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "impf": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "estar",
       "meaning": "to be (where or how)",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "tener",
       "meaning": "to have",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "hacer",
       "meaning": "to do, to make",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "ir",
       "meaning": "to go",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pret": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "impf": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "poder",
       "meaning": "can, to be able to",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "decir",
       "meaning": "to say, to tell",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "querer",
       "meaning": "to want",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "haber",
       "meaning": "to have (done something)",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "pret": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "saber",
       "meaning": "to know (facts)",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "ver",
       "meaning": "to see, to watch",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "pret": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "imp": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "dar",
       "meaning": "to give",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "pret": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "venir",
       "meaning": "to come",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "hablar",
       "meaning": "to speak",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "comer",
       "meaning": "to eat",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "vivir",
       "meaning": "to live",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "gustar",
       "meaning": "to like (to be pleasing)",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "necesitar",
       "meaning": "to need",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "conocer",
       "meaning": "to know (people, places)",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "pensar",
       "meaning": "to think",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "despertarse",
       "meaning": "to wake up",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "levantarse",
       "meaning": "to get up",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "ducharse",
       "meaning": "to shower",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "vestirse",
       "meaning": "to get dressed",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "desayunar",
       "meaning": "to have breakfast",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "volver",
       "meaning": "to come back, to return",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "acostarse",
       "meaning": "to go to bed",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "beber",
       "meaning": "to drink",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "cocinar",
       "meaning": "to cook",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "pedir",
       "meaning": "to ask for, to order",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "pagar",
       "meaning": "to pay",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "tomar",
       "meaning": "to take, to have (a drink)",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "cenar",
       "meaning": "to have dinner",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "llegar",
       "meaning": "to arrive",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "salir",
       "meaning": "to leave, to go out",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "viajar",
       "meaning": "to travel",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "caminar",
       "meaning": "to walk",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "preguntar",
       "meaning": "to ask",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "contestar",
       "meaning": "to answer",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "llamar",
       "meaning": "to call",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "escribir",
       "meaning": "to write",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "leer",
       "meaning": "to read",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "escuchar",
       "meaning": "to listen to",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "preferir",
       "meaning": "to prefer",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "esperar",
       "meaning": "to wait (for), to hope",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "encantar",
       "meaning": "to love (a thing)",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "deber",
       "meaning": "should, to owe",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "creer",
       "meaning": "to believe",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "entender",
       "meaning": "to understand",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "recordar",
       "meaning": "to remember",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "aprender",
       "meaning": "to learn",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "olvidar",
       "meaning": "to forget",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "trabajar",
       "meaning": "to work",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "estudiar",
       "meaning": "to study",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "dormir",
       "meaning": "to sleep",
-      "irr": true
+      "irr": true,
+      "forms_irr": {
+        "pres": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pret": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
     },
     {
       "verb": "limpiar",
       "meaning": "to clean",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "comprar",
       "meaning": "to buy",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "verb": "ayudar",
       "meaning": "to help",
-      "irr": false
+      "irr": false,
+      "forms_irr": {
+        "pres": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pret": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "impf": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "imp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
     }
   ],
   "collections": [

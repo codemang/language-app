@@ -564,7 +564,7 @@ function drillSteps() {
     if (steps.length) steps[steps.length - 1].pause += PAUSE_TENSE;
     if (s.english) steps.push({ clip: t.en_clip, pause: PAUSE_AFTER_CUE, en: t.en, es: "" });
     if (t.single) {  // infinitive: the verb itself, no pronouns
-      steps.push({ clip: t.single.clip, pause: PAUSE_AFTER_ES, en: t.en, es: t.single.es });
+      steps.push({ clip: t.single.clip, pause: PAUSE_AFTER_ES, en: t.en, es: t.single.es, parts: t.single.parts, verb: v.verb, tense: t.id });
       continue;
     }
     // Commands only have tú / usted / nosotros / nosotras / ustedes forms.
@@ -573,7 +573,8 @@ function drillSteps() {
       // The intro already is the yo sentence in English: no "I form." right after it.
       const en = i === 0 ? t.en : p.cue;
       if (s.english && !(i === 0 && p.id === "yo")) steps.push({ clip: p.cue_clip, pause: PAUSE_AFTER_CUE, en: p.cue, es: "" });
-      steps.push({ clip: f.clip, pause: PAUSE_AFTER_ES, en: s.english ? steps[steps.length - 1].en : en, es: f.es });
+      steps.push({ clip: f.clip, pause: PAUSE_AFTER_ES, en: s.english ? steps[steps.length - 1].en : en, es: f.es,
+                   parts: f.parts, verb: v.verb, tense: t.id, pron: p.id });
     });
   }
   return steps;
@@ -694,11 +695,16 @@ async function loadVerbDict(verbs) {
   return todo.some((v) => V.dict.has(v));
 }
 
+// From verbs/index.json (forms_irr, built in), else the verb's dictionary page if loaded.
 function irregular(c) {
-  const d = V.dict.get(c.verb), t = d && d.tenses.find((x) => x.id === IRR_TENSE[c.tense]);
-  const f = t && t.forms[IRR_SLOT[c.pron]];
+  const tense = IRR_TENSE[c.tense], slot = IRR_SLOT[c.pron];
+  const v = V.index && V.index.verbs.find((x) => x.verb === c.verb);
+  if (v && v.forms_irr) return !!(v.forms_irr[tense] || [])[slot];
+  const d = V.dict.get(c.verb), t = d && d.tenses.find((x) => x.id === tense);
+  const f = t && t.forms[slot];
   return !!(f && f[1]);
 }
+const hasFormsIrr = (verbs) => verbs.every((v) => { const x = V.index && V.index.verbs.find((i) => i.verb === v); return x && x.forms_irr; });
 
 function setRead(on) {
   const s = verbSel(); s.read = on; saveVerbSel(s);
@@ -736,7 +742,8 @@ function renderRead() {
   if (!V.data) return;
   if (V.kind === "verb") {
     const verbs = V.data.verbs.map((v) => v.verb), data = V.data;
-    loadVerbDict(verbs).then((more) => { if (more && V.data === data && !V.el("learn-read").hidden) renderRead(); });
+    if (!hasFormsIrr(verbs))  // an index saved before forms_irr: fall back to the dictionary
+      loadVerbDict(verbs).then((more) => { if (more && V.data === data && !V.el("learn-read").hidden) renderRead(); });
   }
   V.el("read-key-verb").hidden = V.kind !== "verb";
   V.el("read-key-pron").hidden = V.kind === "verb";
@@ -846,7 +853,7 @@ function resetVerbAudio() {
   if (V.url) URL.revokeObjectURL(V.url);
   V.url = null; V.builtFor = ""; V.cues = []; V.seg = null;
   V.el("verb-play").classList.remove("playing");
-  V.el("verb-es").textContent = " ";
+  V.el("verb-es").textContent = " "; V.cueShown = null;
   V.el("verb-en").textContent = " ";
   V.el("verb-time").textContent = "";
 }
@@ -871,7 +878,7 @@ async function buildDrill(steps) {
     const ch = bufs[i].getChannelData(0);
     for (let j = 0; j < ch.length; j++) pcm[at + j] = Math.max(-1, Math.min(1, ch[j])) * 32767;
     const end = at + ch.length + Math.round(s.pause * sr);
-    cues.push({ start: at / sr, end: end / sr, es: s.es, en: s.en });
+    cues.push({ start: at / sr, end: end / sr, es: s.es, en: s.en, parts: s.parts, verb: s.verb, tense: s.tense, pron: s.pron });
     at = end;
   });
   const head = new DataView(new ArrayBuffer(44));
@@ -950,8 +957,14 @@ function verbTick() {
   const t = V.audio.currentTime;
   const c = V.cues.find((c) => t >= c.start && t < c.end) || V.cues[V.cues.length - 1];
   if (!c) return;
-  V.el("verb-es").textContent = c.es || " ";
-  V.el("verb-en").textContent = c.en || " ";
+  if (V.cueShown !== c) {  // timeupdate fires often: redraw only when the sentence changes
+    V.cueShown = c;
+    const es = V.el("verb-es");
+    es.textContent = "";
+    if (c.es && c.parts) spanishParts(es, c);  // irregular verb in orange, as in Read all
+    else es.textContent = c.es || " ";
+    V.el("verb-en").textContent = c.en || " ";
+  }
   const fmtT = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, "0")}`;
   const seg = V.seg;
   V.el("verb-time").textContent = seg && seg.parts.length > 1

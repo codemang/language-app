@@ -762,11 +762,25 @@ def conjugation_collection(cid, title, desc, verbs, dic):
             "meanings": {v: dic[v][0] for v in verbs}, "irr": [v for v in verbs if dic[v][1]]}
 
 
+IRR_TENSES = ("pres", "pret", "impf", "imp")  # the dictionary's tenses the drills use
+
+
+def irr_forms(verb):
+    """{tense: [0/1 x 6]}: which forms are irregular (yo, tú, él, nosotros, vosotros, ellos), from
+    the verb dictionary, so the app can color them without loading the dictionary page."""
+    f = ROOT / "web" / "dict" / "v" / f"{verb}.json"
+    if not f.exists():
+        return {}
+    d = json.loads(f.read_text())
+    return {t["id"]: [int(bool(x and x[1])) for x in t["forms"]] for t in d["tenses"] if t["id"] in IRR_TENSES}
+
+
 def write_index():
     built = {f.stem for f in OUT.glob("*.json") if f.stem in VERBS}
     dic = dict_index()
     (OUT / "index.json").write_text(json.dumps({
-        "verbs": [{"verb": k, "meaning": VERBS[k]["meaning"], "irr": bool(dic.get(k, ("", 0))[1])} for k in VERBS if k in built],
+        "verbs": [{"verb": k, "meaning": VERBS[k]["meaning"], "irr": bool(dic.get(k, ("", 0))[1]),
+                   "forms_irr": irr_forms(k)} for k in VERBS if k in built],
         "collections": [{"id": cid, "title": title, "desc": desc, "verbs": [v for v in verbs if v in built]}
                         for cid, title, desc, verbs in COLLECTIONS]
         + [conjugation_collection(*c, dic) for c in CONJUGATION_COLLECTIONS],
